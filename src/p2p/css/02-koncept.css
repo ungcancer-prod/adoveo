@@ -907,6 +907,7 @@ html.uc-fund-page #wrap-default {
     font-size: var(--fs-body);
     line-height: 1.4;
     text-transform: none;
+    white-space: pre-line;             /* \n i texten = ny rad */
     color: var(--uc-concept-ink);
     opacity: 0.8;
 }
