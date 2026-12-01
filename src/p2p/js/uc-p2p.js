@@ -82,7 +82,8 @@
     impactPost: 'till unga vuxna som möter cancer',
     formSum: 'insamlat till unga vuxna som möter cancer',
     more: 'Läs mer',               /* beskrivningen kortas, se --uc-fund-lines i CSS */
-    less: 'Visa mindre'
+    less: 'Visa mindre',
+    gift: 'varav {kr} i företagsgåva från {from}'   /* raden under summan, se EXTRA_GIFTS */
   };
   /* Hur insamlat visas per koncept (kampanjens id, se MENU_MAIN):
      meter = summa, procent och tjock mätare; small = liten summa och
@@ -171,6 +172,32 @@
     '298': 684541,                              /* Till minne, 20 insamlingar */
     '299': 355241                               /* Pepp, 14 insamlingar + direktgåvor 174 684 */
   };
+  /* Gåvor som kommit in utanför Adoveo (faktura, banköverföring) och som
+     öronmärkts för en viss insamling, t.ex. en företagsgåva. Gåvan läggs
+     på insamlingens summa (insamlingssidan, kortet i listan, sökträffen)
+     och står som en egen rad under summan på insamlingssidan.
+       kod     = koden i insamlingens adress, /p/<kod>
+       kr      = gåvans belopp
+       from    = givaren, så som det ska stå på sidan
+       concept = konceptets kampanj-id (295, 297, 298, 299)
+       total   = true: räknas även in i konceptkortet och totalen på Summary
+     Adoveo vet inget om gåvan: Collected i admin visar bara Swish-gåvorna.
+     Ekonomi bokför gåvan separat. Ta bort raden om gåvan ska bort.
+     Exempel:
+       'dbc218710': { kr: 20000, from: 'Företaget AB', concept: '299', total: true } */
+  var EXTRA_GIFTS = {
+  };
+  function giftOf(code) { return (code && EXTRA_GIFTS[code]) || null; }
+  function giftKr(code) { var g = giftOf(code); return g ? (+g.kr || 0) : 0; }
+  /* Summan av gåvorna som ska räknas in på konceptkortet på Summary */
+  function giftsForConcept(id) {
+    var sum = 0;
+    Object.keys(EXTRA_GIFTS).forEach(function (k) {
+      var g = EXTRA_GIFTS[k];
+      if (g && g.total && String(g.concept) === String(id)) sum += +g.kr || 0;
+    });
+    return sum;
+  }
   var HIDE_CARDS = [
     '0b9b1863a', '1e1811149', 'c25910f28',      /* Marika, Martin, Håkan: annat ändamål */
     'b24016774', '438516770',                   /* Pepp: Catch all test, Daniel test (syns inte i admin) */
@@ -482,10 +509,13 @@
         var link = c.querySelector('a');
         var img = c.querySelector('img');
         var sums = c.querySelectorAll('span.cc-title');
+        var sum = sums.length ? sums[sums.length - 1].textContent.trim() : '';
+        var extra = giftKr(link ? p2pCode(link.getAttribute('href')) : '');
+        if (extra) sum = kr(amountOf(sum) + extra);
         return {
           name: ((c.querySelector('p.cc-title') || {}).textContent || '').trim(),
           img: img ? img.getAttribute('src') : '',
-          sum: sums.length ? sums[sums.length - 1].textContent.trim() : '',
+          sum: sum,
           href: link ? link.getAttribute('href').replace(/^http:/, 'https:') : '#'
         };
       });
@@ -687,7 +717,8 @@
     var txt = card.querySelector('p.cc-txt');
     var sums = card.querySelectorAll('span.cc-title');
     var sum = sums.length ? sums[sums.length - 1].textContent.trim() : '';
-    if (/\d/.test(sum)) sum = kr(amountOf(sum));          /* "10000 kr" -> "10 000 kr" */
+    var extra = giftKr(p2pCode(a.getAttribute('href')));  /* gåva utanför Adoveo, EXTRA_GIFTS */
+    if (/\d/.test(sum) || extra) sum = kr(amountOf(sum) + extra);   /* "10000 kr" -> "10 000 kr" */
     var name = title.textContent.trim();
 
     var link = el('a', 'uc-fcard__link');
@@ -883,7 +914,8 @@
       var a = card.querySelector('a[href]');
       var m = a ? a.getAttribute('href').match(/\/start\/(\d+)/) : null;
       p.dataset.ucBase = String(amountOf(p.textContent));                 /* Adoveos belopp */
-      p.dataset.ucHistory = String((m && HISTORY[m[1]]) || 0);            /* BetterNow-botten */
+      p.dataset.ucHistory = String(((m && HISTORY[m[1]]) || 0) +           /* BetterNow-botten */
+        (m ? giftsForConcept(m[1]) : 0));                                   /* + gåvor utanför Adoveo */
       p.textContent = kr(+p.dataset.ucBase + (+p.dataset.ucHistory));
     });
   }
@@ -1337,7 +1369,10 @@
     fundDescription(head);
     fundSwishScroll(head);
     fitTitle(head.querySelector('.uc-fund__title'));
-    fundSum(function (sum) { fundShown(shown, show, sum, goal); });
+    fundSum(function (sum) {
+      fundShown(shown, show, sum, goal);
+      fundGiftLine(shown);
+    });
   }
 
   /* Efter Swisha: plattformen byter formuläret mot Swish-instruktionen
@@ -1435,6 +1470,14 @@
     box.hidden = false;
   }
 
+  /* Raden under summan när insamlingen har en gåva utanför Adoveo (EXTRA_GIFTS) */
+  function fundGiftLine(box) {
+    var g = giftOf(p2pCode(location.pathname));
+    if (!g || box.hidden || box.querySelector('.uc-fund__gift')) return;
+    var text = FUND_TEXT.gift.replace('{kr}', kr(+g.kr || 0)).replace('{from}', g.from || '');
+    box.appendChild(el('p', 'uc-fund__gift', text));
+  }
+
   /* Rubriken bryter bara mellan ord. Är ett ord längre än raden
      (t.ex. FÖDELSEDAGSINSAMLING på mobil) krymps rubriken tills det ryms. */
   function fitTitle(t) {
@@ -1496,7 +1539,8 @@
         if (a && p2pCode(a.getAttribute('href')) === code) hit = c;
       });
       var sums = hit ? hit.querySelectorAll('span.cc-title') : [];
-      if (sums.length) done(amountOf(sums[sums.length - 1].textContent));
+      var extra = giftKr(code);                       /* gåva utanför Adoveo, EXTRA_GIFTS */
+      if (sums.length || extra) done((sums.length ? amountOf(sums[sums.length - 1].textContent) : 0) + extra);
     }).catch(function () {});
   }
 

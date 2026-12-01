@@ -900,6 +900,16 @@ html.uc-fund-page #wrap-default {
     line-height: 1;
     text-transform: uppercase;
 }
+/* "varav 20 000 kr i företagsgåva från ..." under summan (EXTRA_GIFTS i scriptet) */
+.uc-fund__gift {
+    margin: var(--sp-2) 0 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.4;
+    text-transform: none;
+    color: var(--uc-concept-ink);
+    opacity: 0.8;
+}
 .uc-fund__impact-hand {
     margin-top: var(--sp-2);
     font-family: var(--font-hand);
