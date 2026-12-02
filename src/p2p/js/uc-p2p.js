@@ -183,13 +183,16 @@
        total   = true: räknas även in i konceptkortet och totalen på Summary
        text    = (valfritt) egen text under summan i stället för FUND_TEXT.gift;
                  radbrytning skrivs \n. text: '' = ingen rad alls, bara summan
+       note    = (valfritt) en lapp på hälsningsväggen, som givarnas lappar:
+                 { msg: 'hälsningen', from: 'avsändaren' }. Läggs först på väggen.
      Adoveo vet inget om gåvan: Collected i admin visar bara Swish-gåvorna.
      Ekonomi bokför gåvan separat. Ta bort raden om gåvan ska bort.
      Exempel:
        'dbc218710': { kr: 20000, from: 'Företaget AB', concept: '299', total: true } */
   var EXTRA_GIFTS = {
     /* Pepp: Alumni vill mer, företagsgåva från Alumni (2026-12-01) */
-    'dbc218710': { kr: 20000, from: 'Alumni', concept: '299', total: true, text: '' }
+    'dbc218710': { kr: 20000, from: 'Alumni', concept: '299', total: true, text: '',
+                   note: { msg: 'Med hopp om en fin jul!', from: 'Alumni' } }
   };
   function giftOf(code) { return (code && EXTRA_GIFTS[code]) || null; }
   function giftKr(code) { var g = giftOf(code); return g ? (+g.kr || 0) : 0; }
@@ -1611,11 +1614,35 @@
     });
     box.style.height = Math.round(Math.max.apply(null, colH)) + 'px';
   }
+  /* Lappen från en gåva utanför Adoveo (EXTRA_GIFTS, note). Samma uppbyggnad
+     som toNote ger givarnas lappar, och läggs först på väggen. leaderboard.js
+     tömmer listan ibland, då läggs lappen tillbaka vid nästa render. */
+  function giftNote(box, note) {
+    if (!note || box.querySelector(':scope > .uc-note--gift')) return;
+    var item = el('div', 'uc-note uc-note--gift');
+    var paper = el('figure', 'uc-note__paper');
+    if (note.msg) paper.appendChild(el('blockquote', 'uc-note__msg', note.msg));
+    else item.classList.add('uc-note--nomsg');
+    if (note.from) paper.appendChild(el('figcaption', 'uc-note__from', note.from));
+    item.appendChild(paper);
+    box.insertBefore(item, box.firstChild);
+  }
   function greetingWall() {
     var box = document.querySelector('.p2p-transaction-landing .leaderboard-records, .swish-landing .leaderboard-records');
+    var gift = document.querySelector('.p2p-transaction-landing') ? giftOf(p2pCode(location.pathname)) : null;
+    var note = gift && gift.note;
+    /* Ingen vägg än (inga hälsningar) men en lapp att visa: väggen byggs här */
+    var head = document.querySelector('.uc-fund__head');
+    if (!box && note && head) {
+      var lb = el('div', 'leaderboard');
+      var lc = el('div', 'leaderboard-container');
+      box = el('div', 'leaderboard-records');
+      lc.appendChild(box); lb.appendChild(lc); head.appendChild(lb);
+    }
     if (!box) return;
     var t = null;
     var render = function () {
+      giftNote(box, note);
       Array.prototype.forEach.call(box.children, toNote);
       layoutWall(box);
     };
