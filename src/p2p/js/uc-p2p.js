@@ -182,15 +182,14 @@
        concept = konceptets kampanj-id (295, 297, 298, 299)
        total   = true: räknas även in i konceptkortet och totalen på Summary
        text    = (valfritt) egen text under summan i stället för FUND_TEXT.gift;
-                 radbrytning skrivs \n
+                 radbrytning skrivs \n. text: '' = ingen rad alls, bara summan
      Adoveo vet inget om gåvan: Collected i admin visar bara Swish-gåvorna.
      Ekonomi bokför gåvan separat. Ta bort raden om gåvan ska bort.
      Exempel:
        'dbc218710': { kr: 20000, from: 'Företaget AB', concept: '299', total: true } */
   var EXTRA_GIFTS = {
     /* Pepp: Alumni vill mer, företagsgåva från Alumni (2026-12-01) */
-    'dbc218710': { kr: 20000, from: 'Alumni', concept: '299', total: true,
-                   text: 'Med hopp om en fin jul!\n//Alumni' }
+    'dbc218710': { kr: 20000, from: 'Alumni', concept: '299', total: true, text: '' }
   };
   function giftOf(code) { return (code && EXTRA_GIFTS[code]) || null; }
   function giftKr(code) { var g = giftOf(code); return g ? (+g.kr || 0) : 0; }
@@ -1478,7 +1477,7 @@
   /* Raden under summan när insamlingen har en gåva utanför Adoveo (EXTRA_GIFTS) */
   function fundGiftLine(box) {
     var g = giftOf(p2pCode(location.pathname));
-    if (!g || box.hidden || box.querySelector('.uc-fund__gift')) return;
+    if (!g || g.text === '' || box.hidden || box.querySelector('.uc-fund__gift')) return;
     var text = g.text || FUND_TEXT.gift.replace('{kr}', kr(+g.kr || 0)).replace('{from}', g.from || '');
     box.appendChild(el('p', 'uc-fund__gift', text));
   }
