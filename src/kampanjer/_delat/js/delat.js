@@ -8,7 +8,8 @@
      UC.id()       kampanjens id i Adoveo, t.ex. '318' ('' om okänt)
      UC.klar(fn)   kör fn när sidan är inläst (direkt om den redan är det)
      UC.el(tag, attrs, barn)   bygger ett element med createElement
-                   (inga markup-strängar, se spelboken sektion 7)
+                   (inga markup-strängar, se spelboken sektion 7).
+                   Barn som är null hoppas över.
    och ritar formen #shape-box.
 
    Ingen emoji någonstans i den här filen.
@@ -46,6 +47,7 @@
       if (k === 'text') { e.textContent = attrs[k]; } else { e.setAttribute(k, attrs[k]); }
     });
     (barn || []).forEach(function (b) {
+      if (b === null || b === undefined || b === false) { return; }   /* hoppa över tomma */
       e.appendChild(typeof b === 'string' ? document.createTextNode(b) : b);
     });
     return e;
