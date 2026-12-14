@@ -1,0 +1,143 @@
+/* ==========================================================================
+   UNG CANCER — GYMPENGEN: gymkortet
+   --------------------------------------------------------------------------
+   Kortet ritas av gympengen.js ovanför Adoveos växlare (En gång /
+   Månadsvis) och byts när givaren växlar.
+     .uc-gk--engang  medlemskortet (svart, grön text, streckkod)
+     .uc-gk--manad   klippkortet (kräm, röda stämplar)
+   Kortet har ett riktigt korts proportioner (85,6 x 54 mm) och skalar med
+   bredden: alla mått inuti är i cqw (procent av kortets bredd).
+   ========================================================================== */
+
+.uc-gk-plats {
+  width: 100%;
+  margin: 8px 0 24px;
+}
+
+.uc-gk {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 85.6 / 54;
+  box-sizing: border-box;
+  padding: 5.6cqw;
+  border-radius: 4.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  box-shadow: 0 3.3cqw 7cqw rgba(40, 40, 38, 0.22);
+  transform: rotate(-2deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uc-gk { animation: uc-gk-in 0.35s ease-out; }
+}
+@keyframes uc-gk-in {
+  from { opacity: 0; transform: rotate(-6deg) translateY(8px); }
+  to   { opacity: 1; transform: rotate(-2deg); }
+}
+
+.uc-gk__topp,
+.uc-gk__botten {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3cqw;
+}
+.uc-gk__topp { align-items: flex-start; }
+.uc-gk__mitt { display: flex; flex-direction: column; gap: 0.8cqw; }
+
+.uc-gk__avsandare {
+  font-family: Customfont1;
+  font-size: 3.1cqw;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.uc-gk__etikett {
+  font-family: Customfont2;
+  font-size: 2.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+.uc-gk__namn {
+  font-family: Customfont1;
+  font-size: 12cqw;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.uc-gk__rad {
+  font-family: Customfont2;
+  font-size: 3.2cqw;
+  line-height: 1.2;
+}
+.uc-gk__innehavare {
+  font-family: 'quickwriterslight';
+  font-size: 6.6cqw;
+  line-height: 1;
+}
+
+/* ---------- medlemskortet (En gång) ---------- */
+.uc-gk--engang {
+  background: var(--uc-svart);
+  color: var(--uc-vit);
+}
+.uc-gk--engang .uc-gk__etikett,
+.uc-gk--engang .uc-gk__namn { color: var(--uc-gron); }
+.uc-gk__kod {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9cqw;
+}
+.uc-gk__streckkod {
+  display: flex;
+  gap: 0.47cqw;
+  width: 26cqw;
+  height: 8.4cqw;
+  box-sizing: border-box;
+  padding: 0.9cqw 1.4cqw;
+  background: var(--uc-vit);
+  border-radius: 0.7cqw;
+}
+.uc-gk__streckkod span { flex-basis: 0; background: var(--uc-svart); }
+.uc-gk__nummer {
+  font-family: Customfont2;
+  font-size: 2.4cqw;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- klippkortet (Månadsvis) ---------- */
+/* Kräm i stället för grönt: kampanjens bakgrund är grön. */
+.uc-gk--manad {
+  background: var(--uc-vit);
+  color: var(--uc-svart);
+}
+.uc-gk--manad .uc-gk__namn { font-size: 9cqw; }
+.uc-gk__rutor {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2.2cqw;
+  width: 66cqw;
+}
+.uc-gk__ruta {
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 0.5cqw dashed var(--uc-svart);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Customfont2;
+  font-size: 2.3cqw;
+  font-weight: 600;
+}
+.uc-gk__ruta--stamplad {
+  border: none;
+  background: var(--uc-rod);
+  color: var(--uc-vit);
+  font-family: Customfont1;
+  font-size: 2.8cqw;
+  transform: rotate(-12deg);
+}

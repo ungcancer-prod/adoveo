@@ -136,7 +136,7 @@ Campaign footer och stegens **Custom script for this step**.
 
 | Id | Vad | Mapp | Filer | Innehåll |
 |---|---|---|---|---|
-| (fylls i) | Gympengen, januari 2027 | `src/kampanjer/gympengen/` | `kampanj-gympengen.css/.js` | `inputfalt/gympengen.html` |
+| 317 | Gympengen, januari 2027 | `src/kampanjer/gympengen/` | `kampanj-gympengen.css/.js` | `inputfalt/gympengen.html` |
 
 Ny egen kampanj: skapa mappen `src/kampanjer/<namn>/` med `css/` och
 `js/<namn>.js`, lägg in de två raderna i Adoveo och fyll i tabellen.
