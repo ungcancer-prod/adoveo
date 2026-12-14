@@ -14,6 +14,10 @@ påverkar inte sidorna som laddar det andra.
 |---|---|---|---|
 | `uc-p2p` | P2P-insamlingarna (kampanj 294, 295, 297, 298, 299, 308) | `src/p2p/` | `uc-p2p.css`, `uc-p2p.js` |
 | `uc-gavokort` | Gåvokortskampanjerna (kampanj 311) | `src/gavokort/` | `uc-gavokort.css`, `uc-gavokort.js` |
+| `kampanj-<namn>` | Egna kampanjer med eget utseende och flöde, en mapp per kampanj (t.ex. Gympengen) | `src/kampanjer/<namn>/` + `src/kampanjer/_delat/` | `kampanj-<namn>.css`, `kampanj-<namn>.js` |
+
+De egna kampanjerna byggs av `build/kampanjer.mjs`, som körs efter
+`build/build.mjs`. P2P och gåvokorten byggs som förut och påverkas inte.
 
 Filerna publiceras på `https://ungcancer-prod.github.io/adoveo/`.
 
@@ -29,6 +33,8 @@ Mapparna:
 |---|---|
 | `src/p2p/` | P2P-paketets CSS och JS |
 | `src/gavokort/` | Gåvokortspaketets CSS och JS |
+| `src/kampanjer/<namn>/` | En egen kampanj: `css/*.css` och `js/*.js`, slås ihop i namnordning |
+| `src/kampanjer/_delat/` | Grunden som alla egna kampanjer delar (färger, handstil, `#shape-box`, `window.UC`). Inte P2P eller gåvokorten |
 | `src/icons/` | Ikoner (SVG) som byggs in i CSS:en, delas av paketen |
 | `src/assets/` | Bilder som sidorna laddar direkt (hjärtat och konceptkortens bilder på P2P, julkortets bild) |
 | `adoveo/kampanjer.md` | Vilka kampanjer som finns och vad som ska stå i vilket fält i Adoveo |
@@ -36,8 +42,10 @@ Mapparna:
 | `build/` | Bygget. Behöver normalt inte röras |
 
 Ny kampanj av en sort som redan finns (t.ex. ett nytt gåvokort): använd
-samma paket, se `adoveo/kampanjer.md`. Ett nytt paket behövs bara för en
-helt ny sorts kampanj.
+samma paket, se `adoveo/kampanjer.md`. En kampanj med eget utseende eller
+flöde får en egen mapp under `src/kampanjer/` (namn med a-z, 0-9 och -).
+Bygget hittar mappen själv, så inget annat behöver ändras. Bilder läggs i
+`src/assets/` med kampanjens namn först, t.ex. `gympengen-kort.png`.
 
 ## Ändra något
 
