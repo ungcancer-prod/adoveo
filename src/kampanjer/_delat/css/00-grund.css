@@ -1,0 +1,36 @@
+/* ==========================================================================
+   UNG CANCER — EGNA KAMPANJER: delad grund
+   --------------------------------------------------------------------------
+   Läggs först i varje kampanj under src/kampanjer/ (kampanj-<namn>.css).
+   Påverkar INTE P2P (uc-p2p) eller gåvokorten (uc-gavokort).
+
+   Filen laddas via Head Markup, alltså FÖRE Adoveos egen CSS. Bygget lägger
+   :not(uc-x) sist i varje selektor så att våra regler vinner. Skriv inte
+   :not(uc-x) här.
+
+   Rotfonten: Adoveo har html { font-size: 62.5% }, alltså 1rem = 10px.
+   Håll den här filen liten: bara det som verkligen gäller alla kampanjer.
+   ========================================================================== */
+
+/* ---------- 1. Färger (Ung Cancers palett) ---------- */
+/* Bygget gör :root till :where(:root), så en kampanj kan skriva över. */
+:root {
+  --uc-gron: #8BEEA5;
+  --uc-rod: #DA233C;
+  --uc-svart: #282826;
+  --uc-rosa: #FFB5D8;
+  --uc-vit: #FCF7E3;
+}
+
+/* ---------- 2. Handstilen ---------- */
+/* Customfont1 (rubriker) och Customfont2 (brödtext) läggs in av Adoveo
+   från temainställningarna och behöver inget här. */
+@font-face {
+  font-family: 'quickwriterslight';
+  src: url('https://content.adoveodemo.com/1744604411042_quickwriterslight.woff');
+}
+
+/* ---------- 3. Oregelbunden kant ---------- */
+/* Formen #shape-box ritas av _delat/js/delat.js. Lägg class="uc-clip" på
+   ett element för att ge det kanten. */
+.uc-clip { clip-path: url(#shape-box); }

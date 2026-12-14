@@ -1,0 +1,17 @@
+/* ==========================================================================
+   UNG CANCER — GYMPENGEN: sidan
+   --------------------------------------------------------------------------
+   Laddas bara i Gympengen (kampanj-gympengen.css), efter _delat/css.
+   Scriptet sätter klassen uc-gympengen på <html>.
+
+   STATUS 2026-12-14: grunden. Utseendet (kortet, växlaren, beloppen)
+   skrivs när kampanjens flöde i Adoveo är klart. Skissen finns på
+   designytan "Gymkort – Ung Cancer januari".
+   ========================================================================== */
+
+/* Handstilen på hälsningar, som i övriga kampanjer. */
+html.uc-gympengen blockquote {
+  font-family: 'quickwriterslight';
+  border-left: none;
+  padding: 0;
+}

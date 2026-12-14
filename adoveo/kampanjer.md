@@ -117,6 +117,30 @@ knapparna) ligger per kampanj i `KAMPANJER` i `src/gavokort/js/uc-gavokort.js`.
 4. Ska den synas i menyn: lägg till den i `src/p2p/js/uc-p2p.js` (listorna `MENU_MAIN` / `MENU_MORE`).
 5. Fyll i tabellen ovan.
 
+## Egna kampanjer (src/kampanjer/)
+
+Kampanjer med eget utseende och eget flöde, som inte är P2P eller gåvokort.
+Varje kampanj har en egen mapp och laddar bara sina egna filer, så en
+ändring i en kampanj påverkar ingen annan sida. Grunden i `src/kampanjer/_delat/`
+(färger, handstil, `#shape-box`) läggs först i varje kampanjfil.
+
+**Theme → Head Markup (for Scripts)** — två rader, med kampanjens namn:
+
+```html
+<link rel="stylesheet" href="https://ungcancer-prod.github.io/adoveo/kampanj-<namn>.css">
+<script src="https://ungcancer-prod.github.io/adoveo/kampanj-<namn>.js"></script>
+```
+
+Ska vara tomma: Theme → Custom CSS (Desktop/Mobile också), Campaign Head,
+Campaign footer och stegens **Custom script for this step**.
+
+| Id | Vad | Mapp | Filer | Innehåll |
+|---|---|---|---|---|
+| (fylls i) | Gympengen, januari 2027 | `src/kampanjer/gympengen/` | `kampanj-gympengen.css/.js` | `inputfalt/gympengen.html` |
+
+Ny egen kampanj: skapa mappen `src/kampanjer/<namn>/` med `css/` och
+`js/<namn>.js`, lägg in de två raderna i Adoveo och fyll i tabellen.
+
 ## Spara-fällor i Adoveo
 
 - **Emoji kraschar spara** i alla fält, även i kommentarer.
