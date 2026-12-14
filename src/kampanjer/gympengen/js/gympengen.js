@@ -110,9 +110,21 @@
   }
 
   /* ---------- Adoveos växlare ---------- */
+  /* Kryssrutan vars närmaste omgivning innehåller både "En gång" och
+     "Månadsvis". Sidan kan ha fler kryssrutor (t.ex. i formuläret), så den
+     med kortast omgivande text vinner: det är växlaren själv. */
   function vaxlare() {
-    return document.querySelector('#phase-swish-products input[type="checkbox"]') ||
-           document.querySelector('input[type="checkbox"]');
+    var alla = document.querySelectorAll('input[type="checkbox"]');
+    var bast = null, kortast = Infinity;
+    for (var i = 0; i !== alla.length; i++) {
+      var box = alla[i].parentElement;
+      var t = box ? box.textContent : '';
+      if (t.indexOf('Månadsvis') !== -1 && t.indexOf('En gång') !== -1 && t.length < kortast) {
+        bast = alla[i];
+        kortast = t.length;
+      }
+    }
+    return bast;
   }
 
   /* Platsen för kortet: precis före växlarens behållare. */

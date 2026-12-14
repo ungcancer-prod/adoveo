@@ -6,16 +6,16 @@
      .uc-gk--engang  medlemskortet (svart, grön text, streckkod)
      .uc-gk--manad   klippkortet (kräm, röda stämplar)
    Kortet har ett riktigt korts proportioner (85,6 x 54 mm) och skalar med
-   bredden: alla mått inuti är i cqw (procent av kortets bredd).
+   bredden: alla mått är i cqw, procent av .uc-gk-plats bredd (= kortets).
    ========================================================================== */
 
 .uc-gk-plats {
+  container-type: inline-size;   /* cqw nedan = procent av den här bredden */
   width: 100%;
   margin: 8px 0 24px;
 }
 
 .uc-gk {
-  container-type: inline-size;
   position: relative;
   width: 100%;
   aspect-ratio: 85.6 / 54;
