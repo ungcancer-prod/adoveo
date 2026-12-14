@@ -30,20 +30,21 @@
      namn:    stora ordet på kortet
      rad:     raden under namnet
      innehavare: handskriven text nere till vänster
+     Tom text ('') = raden visas inte.
      nummer:  under streckkoden (bara engang) */
   var KORT = {
     engang: {
       etikett: 'MEDLEMSKORT',
       namn: 'GYMKORT',
-      rad: 'Giltigt tills cancern ger upp',
-      innehavare: 'Ditt namn',
+      rad: '',
+      innehavare: '',
       nummer: 'NR 0801-2027'
     },
     manad: {
       etikett: 'MÅNADSGIVARE',
       namn: 'KLIPPKORT',
       rad: 'Ett klipp i månaden',
-      innehavare: 'Ditt namn',
+      innehavare: '',
       stampel: 'FC',
       manader: ['JAN', 'FEB', 'MAR', 'APR', 'MAJ', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'],
       stamplade: 1          /* hur många rutor som visas stämplade */
@@ -64,17 +65,17 @@
       s.style.flexGrow = String(w);
       streck.appendChild(s);
     });
-    return el('div', { 'class': 'uc-gk uc-gk--engang', role: 'img', 'aria-label': k.namn + '. ' + k.rad }, [
+    return el('div', { 'class': 'uc-gk uc-gk--engang', role: 'img', 'aria-label': k.namn + (k.rad ? '. ' + k.rad : '') }, [
       el('div', { 'class': 'uc-gk__topp' }, [
         el('span', { 'class': 'uc-gk__avsandare', text: AVSANDARE }),
         el('span', { 'class': 'uc-gk__etikett', text: k.etikett })
       ]),
       el('div', { 'class': 'uc-gk__mitt' }, [
         el('span', { 'class': 'uc-gk__namn', text: k.namn }),
-        el('span', { 'class': 'uc-gk__rad', text: k.rad })
+        k.rad ? el('span', { 'class': 'uc-gk__rad', text: k.rad }) : null
       ]),
       el('div', { 'class': 'uc-gk__botten' }, [
-        el('span', { 'class': 'uc-gk__innehavare', text: k.innehavare }),
+        k.innehavare ? el('span', { 'class': 'uc-gk__innehavare', text: k.innehavare }) : null,
         el('div', { 'class': 'uc-gk__kod' }, [
           streck,
           el('span', { 'class': 'uc-gk__nummer', text: k.nummer })
@@ -92,7 +93,7 @@
         text: klar ? k.stampel : m
       }));
     });
-    return el('div', { 'class': 'uc-gk uc-gk--manad', role: 'img', 'aria-label': k.namn + '. ' + k.rad }, [
+    return el('div', { 'class': 'uc-gk uc-gk--manad', role: 'img', 'aria-label': k.namn + (k.rad ? '. ' + k.rad : '') }, [
       el('div', { 'class': 'uc-gk__topp' }, [
         el('div', { 'class': 'uc-gk__mitt' }, [
           el('span', { 'class': 'uc-gk__namn', text: k.namn }),
@@ -102,7 +103,7 @@
       ]),
       rutor,
       el('div', { 'class': 'uc-gk__botten' }, [
-        el('span', { 'class': 'uc-gk__innehavare', text: k.innehavare }),
+        k.innehavare ? el('span', { 'class': 'uc-gk__innehavare', text: k.innehavare }) : null,
         el('span', { 'class': 'uc-gk__etikett', text: k.etikett })
       ])
     ]);

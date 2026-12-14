@@ -45,6 +45,8 @@
   gap: 3cqw;
 }
 .uc-gk__topp { align-items: flex-start; }
+/* Står det bara en sak i bottenraden (ingen innehavare) hamnar den till höger. */
+.uc-gk__botten > :last-child { margin-left: auto; }
 .uc-gk__mitt { display: flex; flex-direction: column; gap: 0.8cqw; }
 
 .uc-gk__avsandare {
