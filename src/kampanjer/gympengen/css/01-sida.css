@@ -15,3 +15,86 @@ html.uc-gympengen blockquote {
   border-left: none;
   padding: 0;
 }
+
+/* ==========================================================================
+   Wrappern: oregelbunden kant, som gåvokorten (src/gavokort/css/01-bas.css,
+   sektion 2). Formen #shape-box ritas av _delat/js/delat.js.
+   ========================================================================== */
+html.uc-gympengen .wrapper {
+  -webkit-clip-path: url(#shape-box);
+  clip-path: url(#shape-box);
+  min-height: 200px;
+  margin: 12px;
+}
+@media (min-width: 768px) {
+  html.uc-gympengen .wrapper { margin: 40px 0; }
+}
+
+/* ==========================================================================
+   Knapparna: samma stil som gåvokorten (svart ram, raka hörn, versaler).
+   ========================================================================== */
+html.uc-gympengen .cc-button {
+  font-family: Customfont1;
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: -.007em;
+  text-transform: uppercase;
+  color: #282826;
+  background-color: transparent;
+  border: 2px solid #282826;
+  border-radius: 0;
+  padding: 10px 8px 8px;
+  box-shadow: none;
+}
+html.uc-gympengen .cc-button:hover,
+html.uc-gympengen .cc-button:focus-visible {
+  background-color: #282826;
+  color: #ffffff;
+  border-color: #282826;
+}
+
+/* ==========================================================================
+   Beloppsknapparna i rad, ovanför fältet för valfritt belopp
+   --------------------------------------------------------------------------
+   På 317 är rad 1 valfritt belopp (fält + Swish-knapp) och rad 2 och 3
+   beloppen (50 kr / 100 eller 200 kr). Adoveo staplar allt och lägger
+   valfritt belopp först. Här blir förälderns innehåll en flex-rad som
+   radbryts: allt tar full bredd, utom beloppsraderna som delar en rad och
+   flyttas först, som på gåvokorten.
+   Utan :has (gamla webbläsare) ligger allt kvar staplat, som förut.
+   ========================================================================== */
+html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+}
+html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+html.uc-gympengen .cc-button-custom-product.swish_product_row_2,
+html.uc-gympengen .cc-button-custom-product.swish_product_row_3 {
+  order: -1;
+  flex: 1 1 0;
+  float: none;
+  width: auto;
+  margin: 6px 0;
+  min-height: 0;   /* plattformen ger 49px */
+}
+html.uc-gympengen .swish_product_row_2 button.cc-button-custom-product,
+html.uc-gympengen .swish_product_row_3 button.cc-button-custom-product {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  font-size: 20px;   /* "100 KR/MÅNAD" ryms på en rad i halva bredden */
+  line-height: 22px;
+}
+/* Swish-knappen för valfritt belopp: lika bred som sin text och centrerad. */
+html.uc-gympengen .swish_product_row_1 button.cc-button-custom-product {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 6px;
+}
