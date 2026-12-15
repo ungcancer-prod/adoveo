@@ -32,8 +32,9 @@ html.uc-gympengen .wrapper {
 
 /* ==========================================================================
    Knapparna: samma stil som gåvokorten (svart ram, raka hörn, versaler).
+   Bara Swish-knapparna (.cc-button-custom-product), inte växlaren.
    ========================================================================== */
-html.uc-gympengen .cc-button {
+html.uc-gympengen .cc-button.cc-button-custom-product {
   font-family: Customfont1;
   font-size: 24px;
   line-height: 24px;
@@ -46,8 +47,8 @@ html.uc-gympengen .cc-button {
   padding: 10px 8px 8px;
   box-shadow: none;
 }
-html.uc-gympengen .cc-button:hover,
-html.uc-gympengen .cc-button:focus-visible {
+html.uc-gympengen .cc-button.cc-button-custom-product:hover,
+html.uc-gympengen .cc-button.cc-button-custom-product:focus-visible {
   background-color: #282826;
   color: #ffffff;
   border-color: #282826;
@@ -60,7 +61,9 @@ html.uc-gympengen .cc-button:focus-visible {
    beloppen (50 kr / 100 eller 200 kr). Adoveo staplar allt och lägger
    valfritt belopp först. Här blir förälderns innehåll en flex-rad som
    radbryts: allt tar full bredd, utom beloppsraderna som delar en rad och
-   flyttas först, som på gåvokorten.
+   flyttas till precis före valfritt belopp, som på gåvokorten. Föräldern
+   är hela innehållet (rubrik, kort, växlare ...), därför order -2 på allt
+   som står före rad 1.
    Utan :has (gamla webbläsare) ligger allt kvar staplat, som förut.
    ========================================================================== */
 html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) {
@@ -72,6 +75,11 @@ html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) {
 html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) > * {
   flex: 0 0 100%;
   min-width: 0;
+}
+/* Allt som står före valfritt belopp (rubrik, kortet, växlaren) stannar
+   först; beloppen läggs mellan växlaren och valfritt belopp. */
+html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) > :has(~ .cc-button-custom-product.swish_product_row_1) {
+  order: -2;
 }
 html.uc-gympengen .cc-button-custom-product.swish_product_row_2,
 html.uc-gympengen .cc-button-custom-product.swish_product_row_3 {
