@@ -15,8 +15,9 @@
         En gång   -> KORT.engang (Drop-in, src/assets/gympengen-dropin.png)
         Månadsvis -> KORT.manad  (Årskort, src/assets/gympengen-arskort.png)
       Adoveos växlare är en checkbox: ikryssad = Månadsvis.
-   3. Visar villkorstexten som hör till läget (.legal-monthly /
-      .legal-onetime, texten ligger i Adoveo).
+   3. Flyttar rubriken (h3.uc-cta-once / h3.uc-cta-monthly i Description)
+      till under kortet och visar den, och villkorstexten (.legal-monthly /
+      .legal-onetime i Bottom text), som hör till läget.
    Utseendet ligger i css/02-gymkort.css och css/01-sida.css.
 
    VANLIGASTE ÄNDRINGEN: byt bild i src/assets/ (samma filnamn).
@@ -80,13 +81,40 @@
     return bast;
   }
 
-  /* Villkorstexten (ligger i Adoveo): .legal-monthly vid Månadsvis,
-     .legal-onetime vid En gång. Sätts bara om, om den inte redan stämmer. */
+  /* Texter i Adoveo som hör till ett läge. Den som inte hör till läget
+     döljs. Ändras bara om det inte redan stämmer.
+       Description:  h3.uc-cta-monthly / h3.uc-cta-once (rubriken)
+       Bottom text:  p.legal-monthly / p.legal-onetime (villkoren) */
+  var LAGESTEXT = [
+    { manad: '.uc-cta-monthly', engang: '.uc-cta-once' },
+    { manad: '.legal-monthly', engang: '.legal-onetime' }
+  ];
+  function visaOm(sel, synlig) {
+    var alla = document.querySelectorAll(sel);
+    for (var i = 0; i !== alla.length; i++) {
+      var dold = alla[i].style.display === 'none';
+      if (dold === synlig) { alla[i].style.display = synlig ? '' : 'none'; }
+    }
+  }
   function villkor(manadsvis) {
-    var m = document.querySelectorAll('.legal-monthly');
-    var e = document.querySelectorAll('.legal-onetime');
-    for (var i = 0; i !== m.length; i++) { if ((m[i].style.display === 'none') === manadsvis) { m[i].style.display = manadsvis ? '' : 'none'; } }
-    for (var j = 0; j !== e.length; j++) { if ((e[j].style.display === 'none') !== manadsvis) { e[j].style.display = manadsvis ? 'none' : ''; } }
+    LAGESTEXT.forEach(function (t) {
+      visaOm(t.manad, manadsvis);
+      visaOm(t.engang, !manadsvis);
+    });
+  }
+
+  /* Rubrikerna (h3.uc-cta-once och h3.uc-cta-monthly) ligger i Adoveos
+     Description, ovanför kortet. Här flyttas de till precis under kortet,
+     före växlaren. Görs bara om de inte redan ligger där. */
+  function flyttaRubrik() {
+    if (!plats || !plats.parentNode) { return; }
+    var ref = plats;
+    ['.uc-cta-once', '.uc-cta-monthly'].forEach(function (sel) {
+      var r = document.querySelector(sel);
+      if (!r) { return; }
+      if (ref.nextElementSibling !== r) { ref.parentNode.insertBefore(r, ref.nextElementSibling); }
+      ref = r;
+    });
   }
 
   /* Platsen för kortet: precis före växlarens behållare. */
@@ -104,6 +132,7 @@
     }
     var manadsvis = cb.checked;
     var lage = manadsvis ? 'manad' : 'engang';
+    flyttaRubrik();
     villkor(manadsvis);
     if (plats.getAttribute('data-lage') === lage && plats.firstChild) { return true; }   /* redan rätt kort */
     var nytt = manadsvis ? kort(KORT.manad, 'manad') : kort(KORT.engang, 'engang');

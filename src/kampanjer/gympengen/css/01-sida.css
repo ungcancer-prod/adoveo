@@ -185,6 +185,28 @@ html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] button.
 }
 
 /* ==========================================================================
+   Rubriken under kortet (ligger i Adoveos Description, flyttas av
+   gympengen.js): h3.uc-cta-once / h3.uc-cta-monthly. Versaler, fet
+   rubrikstil, som kampanjrubrikerna på gåvokorten.
+   ========================================================================== */
+html.uc-gympengen .uc-cta-once,
+html.uc-gympengen .uc-cta-monthly {
+  font-family: Customfont1;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #282826;
+  max-width: 22ch;
+  margin: 8px auto 4px;
+}
+@media (min-width: 768px) {
+  html.uc-gympengen .uc-cta-once,
+  html.uc-gympengen .uc-cta-monthly { font-size: 34px; }
+}
+
+/* ==========================================================================
    Villkorstexten under knapparna (ligger i Adoveo):
      <p class="uc-small legal-monthly">...</p>
      <p class="uc-small legal-onetime" style="display: none;">...</p>
