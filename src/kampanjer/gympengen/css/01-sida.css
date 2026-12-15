@@ -181,13 +181,21 @@ html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] button.
   width: 100%;
   max-width: 100%;
   margin: 0;
-  font-size: 20px;
-  line-height: 22px;
   padding: 14px 4px 12px;
 }
-@media (max-width: 400px) {
-  html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] button.cc-button-custom-product {
-    font-size: 17px;
-    line-height: 19px;
-  }
+
+/* ==========================================================================
+   Villkorstexten under knapparna (ligger i Adoveo):
+     <p class="uc-small legal-monthly">...</p>
+     <p class="uc-small legal-onetime" style="display: none;">...</p>
+   gympengen.js visar den som hör till växlarens läge.
+   ========================================================================== */
+html.uc-gympengen .uc-small {
+  font-family: Customfont2;
+  font-size: 14px;
+  line-height: 1.45;
+  text-transform: none;
+  max-width: 48ch;
+  margin: 16px auto 0;
+  text-align: center;
 }

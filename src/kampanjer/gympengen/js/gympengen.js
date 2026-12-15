@@ -15,7 +15,9 @@
         En gång   -> KORT.engang (Drop-in, src/assets/gympengen-dropin.png)
         Månadsvis -> KORT.manad  (Årskort, src/assets/gympengen-arskort.png)
       Adoveos växlare är en checkbox: ikryssad = Månadsvis.
-   Utseendet ligger i css/02-gymkort.css.
+   3. Visar villkorstexten som hör till läget (.legal-monthly /
+      .legal-onetime, texten ligger i Adoveo).
+   Utseendet ligger i css/02-gymkort.css och css/01-sida.css.
 
    VANLIGASTE ÄNDRINGEN: byt bild i src/assets/ (samma filnamn).
    Ingen emoji någonstans i den här filen eller i Adoveo.
@@ -78,6 +80,15 @@
     return bast;
   }
 
+  /* Villkorstexten (ligger i Adoveo): .legal-monthly vid Månadsvis,
+     .legal-onetime vid En gång. Sätts bara om, om den inte redan stämmer. */
+  function villkor(manadsvis) {
+    var m = document.querySelectorAll('.legal-monthly');
+    var e = document.querySelectorAll('.legal-onetime');
+    for (var i = 0; i !== m.length; i++) { if ((m[i].style.display === 'none') === manadsvis) { m[i].style.display = manadsvis ? '' : 'none'; } }
+    for (var j = 0; j !== e.length; j++) { if ((e[j].style.display === 'none') !== manadsvis) { e[j].style.display = manadsvis ? 'none' : ''; } }
+  }
+
   /* Platsen för kortet: precis före växlarens behållare. */
   var plats = null;
 
@@ -93,6 +104,7 @@
     }
     var manadsvis = cb.checked;
     var lage = manadsvis ? 'manad' : 'engang';
+    villkor(manadsvis);
     if (plats.getAttribute('data-lage') === lage && plats.firstChild) { return true; }   /* redan rätt kort */
     var nytt = manadsvis ? kort(KORT.manad, 'manad') : kort(KORT.engang, 'engang');
     while (plats.firstChild) { plats.removeChild(plats.firstChild); }
