@@ -221,3 +221,14 @@ html.uc-gympengen .uc-small {
   margin: 16px auto 0;
   text-align: center;
 }
+
+/* Rad 3 har en nästlad .swish_product_row_3 (utan prefixet
+   .cc-button-custom-product) runt knappen, som annars gör knappen smalare
+   än de andra. Alla div:ar inuti en beloppsrad fyller raden. */
+html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] div {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  float: none;
+}
