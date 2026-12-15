@@ -10,103 +10,54 @@
 
    Vad scriptet gör:
    1. Märker sidan med klassen uc-gympengen på <html>.
-   2. Ritar gymkortet ovanför Adoveos egen växlare (En gång / Månadsvis)
+   2. Visar gymkortet ovanför Adoveos egen växlare (En gång / Månadsvis)
       på landningssidan. Kortet följer växlaren:
-        En gång   -> KORT.engang (medlemskortet, svart)
-        Månadsvis -> KORT.manad  (klippkortet, med en stämpel per månad)
+        En gång   -> KORT.engang (Drop-in, src/assets/gympengen-dropin.png)
+        Månadsvis -> KORT.manad  (Årskort, src/assets/gympengen-arskort.png)
       Adoveos växlare är en checkbox: ikryssad = Månadsvis.
    Utseendet ligger i css/02-gymkort.css.
 
-   VANLIGASTE ÄNDRINGEN: kortens namn och texter i KORT nedan.
+   VANLIGASTE ÄNDRINGEN: byt bild i src/assets/ (samma filnamn).
    Ingen emoji någonstans i den här filen eller i Adoveo.
    ========================================================================== */
 (function () {
   if (window.__ucGympengen) { return; }      /* lås mot dubbel-init */
   window.__ucGympengen = true;
 
+  /* Mappen scriptet ligger i (GitHub Pages). Bilder i src/assets hamnar där. */
+  var SELF = document.currentScript && document.currentScript.src;
+  var ASSETS = SELF ? SELF.replace(/[^\/]*$/, '') : 'https://ungcancer-prod.github.io/adoveo/';
+
   /* ---------- KORTEN ---------- */
-  /* Namnen är arbetsnamn och kan bytas här utan att något annat ändras.
-     etikett: liten text uppe till höger
-     namn:    stora ordet på kortet
-     rad:     raden under namnet
-     innehavare: handskriven text nere till vänster
-     Tom text ('') = raden visas inte.
-     nummer:  under streckkoden (bara engang) */
+  /* Korten är bilder, gjorda i Canva (3x, 1674 x 1080 px, transparenta hörn).
+     Byt bild: ersätt filen i src/assets/ med samma namn och pusha.
+     alt: det en skärmläsare läser upp, ska säga det som står på kortet. */
   var KORT = {
     engang: {
-      etikett: 'MEDLEMSKORT',
-      namn: 'GYMKORT',
-      rad: '',
-      innehavare: '',
-      nummer: 'NR 0801-2027'
+      bild: 'gympengen-dropin.png',
+      alt: 'Drop-in. Ge en gång. För att ingen ung vuxen ska möta cancer ensam.'
     },
     manad: {
-      etikett: 'MÅNADSGIVARE',
-      namn: 'KLIPPKORT',
-      rad: 'Ett klipp i månaden',
-      innehavare: '',
-      stampel: 'FC',
-      manader: ['JAN', 'FEB', 'MAR', 'APR', 'MAJ', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'],
-      stamplade: 1          /* hur många rutor som visas stämplade */
+      bild: 'gympengen-arskort.png',
+      alt: 'Årskort. Stötta månadsvis.'
     }
   };
-  var AVSANDARE = 'UNG CANCER';
-
-  /* Streckkodens streck (bredd i enheter), bara dekor. */
-  var STRECK = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 1, 3, 1, 2, 2, 1, 3, 1, 2];
 
   var el = UC.el;
 
-  /* ---------- kortet ---------- */
-  function engang(k) {
-    var streck = el('div', { 'class': 'uc-gk__streckkod', 'aria-hidden': 'true' });
-    STRECK.forEach(function (w) {
-      var s = el('span');
-      s.style.flexGrow = String(w);
-      streck.appendChild(s);
-    });
-    return el('div', { 'class': 'uc-gk uc-gk--engang', role: 'img', 'aria-label': k.namn + (k.rad ? '. ' + k.rad : '') }, [
-      el('div', { 'class': 'uc-gk__topp' }, [
-        el('span', { 'class': 'uc-gk__avsandare', text: AVSANDARE }),
-        el('span', { 'class': 'uc-gk__etikett', text: k.etikett })
-      ]),
-      el('div', { 'class': 'uc-gk__mitt' }, [
-        el('span', { 'class': 'uc-gk__namn', text: k.namn }),
-        k.rad ? el('span', { 'class': 'uc-gk__rad', text: k.rad }) : null
-      ]),
-      el('div', { 'class': 'uc-gk__botten' }, [
-        k.innehavare ? el('span', { 'class': 'uc-gk__innehavare', text: k.innehavare }) : null,
-        el('div', { 'class': 'uc-gk__kod' }, [
-          streck,
-          el('span', { 'class': 'uc-gk__nummer', text: k.nummer })
-        ])
-      ])
-    ]);
-  }
+  /* Båda bilderna laddas direkt, så att bytet går utan blink. */
+  [KORT.engang, KORT.manad].forEach(function (k) { (new Image()).src = ASSETS + k.bild; });
 
-  function manad(k) {
-    var rutor = el('div', { 'class': 'uc-gk__rutor', 'aria-hidden': 'true' });
-    k.manader.forEach(function (m, i) {
-      var klar = i < k.stamplade;
-      rutor.appendChild(el('span', {
-        'class': 'uc-gk__ruta' + (klar ? ' uc-gk__ruta--stamplad' : ''),
-        text: klar ? k.stampel : m
-      }));
+  /* ---------- kortet ---------- */
+  function kort(k, lage) {
+    return el('img', {
+      'class': 'uc-gk uc-gk--' + lage,
+      src: ASSETS + k.bild,
+      alt: k.alt,
+      width: '1674',
+      height: '1080',
+      decoding: 'async'
     });
-    return el('div', { 'class': 'uc-gk uc-gk--manad', role: 'img', 'aria-label': k.namn + (k.rad ? '. ' + k.rad : '') }, [
-      el('div', { 'class': 'uc-gk__topp' }, [
-        el('div', { 'class': 'uc-gk__mitt' }, [
-          el('span', { 'class': 'uc-gk__namn', text: k.namn }),
-          el('span', { 'class': 'uc-gk__etikett', text: k.rad.toUpperCase() })
-        ]),
-        el('span', { 'class': 'uc-gk__avsandare', text: AVSANDARE })
-      ]),
-      rutor,
-      el('div', { 'class': 'uc-gk__botten' }, [
-        k.innehavare ? el('span', { 'class': 'uc-gk__innehavare', text: k.innehavare }) : null,
-        el('span', { 'class': 'uc-gk__etikett', text: k.etikett })
-      ])
-    ]);
   }
 
   /* ---------- Adoveos växlare ---------- */
@@ -141,10 +92,12 @@
       box.parentElement.insertBefore(plats, box);
     }
     var manadsvis = cb.checked;
-    var nytt = manadsvis ? manad(KORT.manad) : engang(KORT.engang);
+    var lage = manadsvis ? 'manad' : 'engang';
+    if (plats.getAttribute('data-lage') === lage && plats.firstChild) { return true; }   /* redan rätt kort */
+    var nytt = manadsvis ? kort(KORT.manad, 'manad') : kort(KORT.engang, 'engang');
     while (plats.firstChild) { plats.removeChild(plats.firstChild); }
     plats.appendChild(nytt);
-    plats.setAttribute('data-lage', manadsvis ? 'manad' : 'engang');
+    plats.setAttribute('data-lage', lage);
     return true;
   }
 
@@ -155,6 +108,10 @@
     var iv = setInterval(function () {
       if (rita() || ++n > 40) { clearInterval(iv); }
     }, 250);
+    /* Adoveo kryssar i växlaren själv när sidan öppnas (Månadsvis förvalt),
+       utan change-händelse. Därför kollas läget också med jämna mellanrum;
+       rita() gör ingenting om rätt kort redan visas. */
+    setInterval(rita, 400);
     /* Ritas om när givaren växlar. Lyssnar på hela sidan, så att det
        fungerar även om Adoveo byter ut växlaren. */
     document.addEventListener('change', function (e) {
