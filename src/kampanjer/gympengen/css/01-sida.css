@@ -31,8 +31,8 @@ html.uc-gympengen .wrapper {
 }
 
 /* ==========================================================================
-   Knapparna: samma stil som gåvokorten (svart ram, raka hörn, versaler).
-   Bara Swish-knapparna (.cc-button-custom-product), inte växlaren.
+   Knapparna: som gåvokorten och P2P. Vit fyllning, svart ram, raka hörn,
+   versaler. Svart vid hover. Bara Swish-knapparna, inte växlaren.
    ========================================================================== */
 html.uc-gympengen .cc-button.cc-button-custom-product {
   font-family: Customfont1;
@@ -41,10 +41,10 @@ html.uc-gympengen .cc-button.cc-button-custom-product {
   letter-spacing: -.007em;
   text-transform: uppercase;
   color: #282826;
-  background-color: transparent;
+  background-color: #ffffff;
   border: 2px solid #282826;
   border-radius: 0;
-  padding: 10px 8px 8px;
+  padding: 14px 8px 12px;
   box-shadow: none;
 }
 html.uc-gympengen .cc-button.cc-button-custom-product:hover,
@@ -54,55 +54,140 @@ html.uc-gympengen .cc-button.cc-button-custom-product:focus-visible {
   border-color: #282826;
 }
 
+/* Fältet för valfritt belopp: som P2P (src/p2p/css/01-bas.css): vit,
+   2px svart ram, 4px rundning, brödtypsnittet i 20px. */
+html.uc-gympengen .cc-input {
+  font-family: Customfont2;
+  font-size: 20px;
+  background-color: #ffffff;
+  border: 2px solid #282826;
+  border-radius: 4px;
+  padding: 12px 8px 0;
+  box-shadow: none;
+}
+
 /* ==========================================================================
-   Beloppsknapparna i rad, ovanför fältet för valfritt belopp
-   --------------------------------------------------------------------------
-   På 317 är rad 1 valfritt belopp (fält + Swish-knapp) och rad 2 och 3
-   beloppen (50 kr / 100 eller 200 kr). Adoveo staplar allt och lägger
-   valfritt belopp först. Här blir förälderns innehåll en flex-rad som
-   radbryts: allt tar full bredd, utom beloppsraderna som delar en rad och
-   flyttas till precis före valfritt belopp, som på gåvokorten. Föräldern
-   är hela innehållet (rubrik, kort, växlare ...), därför order -2 på allt
-   som står före rad 1.
-   Utan :has (gamla webbläsare) ligger allt kvar staplat, som förut.
+   Växlaren En gång / Månadsvis: P2P:s växlare (src/p2p/css/01-bas.css,
+   sektion 8). Svart ram, svart fält under det valda läget, vit text på
+   det valda och grå på det andra. Raka hörn, som knapparna.
    ========================================================================== */
-html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) {
+html.uc-gympengen .cc-button.cc-toggle {
+  display: block;
+  width: 72%;
+  max-width: 100%;
+  height: 48px;
+  padding: 0;
+  margin: 24px auto 12px;
+  border: 2px solid #282826;
+  background-color: transparent;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+html.uc-gympengen .cc-button.cc-toggle:hover { background-color: transparent; }
+html.uc-gympengen .cc-toggle-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  margin: 0;
+  z-index: 3;
+  cursor: pointer;
+}
+html.uc-gympengen .cc-toggle-label {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+html.uc-gympengen .cc-toggle-text-1,
+html.uc-gympengen .cc-toggle-text-2 {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  font-family: Customfont1;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transition: color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+html.uc-gympengen .cc-toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background-color: #282826 !important;
+  border-radius: 0;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* En gång vald (ej ikryssad) */
+html.uc-gympengen .cc-toggle-text-1 { color: #ffffff; opacity: 1; }
+html.uc-gympengen .cc-toggle-text-2 { color: #282826; opacity: 0.6; }
+/* Månadsvis vald (ikryssad) */
+html.uc-gympengen .cc-toggle-checkbox:checked + .cc-toggle-label .cc-toggle-slider { transform: translateX(100%); }
+html.uc-gympengen .cc-toggle-checkbox:checked + .cc-toggle-label .cc-toggle-text-1 { color: #282826; opacity: 0.6; }
+html.uc-gympengen .cc-toggle-checkbox:checked + .cc-toggle-label .cc-toggle-text-2 { color: #ffffff; opacity: 1; }
+@media (max-width: 370px) {
+  html.uc-gympengen .cc-toggle-text-1,
+  html.uc-gympengen .cc-toggle-text-2 { font-size: 16px; }
+}
+
+/* ==========================================================================
+   Beloppsknapparna i rad
+   --------------------------------------------------------------------------
+   På 317 är valfritt belopp avstängt i Adoveo, så alla Swish-rader
+   (swish_product_row_1, _2, _3 ...) är beloppsknappar. De ligger direkt i
+   .wrapper tillsammans med rubrik, kort och växlare. Här blir wrapperns
+   innehåll en flex-rad som radbryts: allt tar full bredd utom
+   beloppsraderna, som delar på en rad i Adoveos ordning.
+   Utan :has (gamla webbläsare) ligger knapparna staplade, som förut.
+   ========================================================================== */
+html.uc-gympengen :has(> .cc-button-custom-product[class*="swish_product_row_"]) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 6px;
+  gap: 0 8px;
 }
-html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) > * {
+html.uc-gympengen :has(> .cc-button-custom-product[class*="swish_product_row_"]) > * {
   flex: 0 0 100%;
   min-width: 0;
 }
-/* Allt som står före valfritt belopp (rubrik, kortet, växlaren) stannar
-   först; beloppen läggs mellan växlaren och valfritt belopp. */
-html.uc-gympengen :has(> .cc-button-custom-product.swish_product_row_2) > :has(~ .cc-button-custom-product.swish_product_row_1) {
-  order: -2;
-}
-html.uc-gympengen .cc-button-custom-product.swish_product_row_2,
-html.uc-gympengen .cc-button-custom-product.swish_product_row_3 {
-  order: -1;
+html.uc-gympengen :has(> .cc-button-custom-product[class*="swish_product_row_"]) > .cc-button-custom-product[class*="swish_product_row_"] {
   flex: 1 1 0;
   float: none;
   width: auto;
-  margin: 6px 0;
+  margin: 8px 0;
   min-height: 0;   /* plattformen ger 49px */
+  display: flex;
 }
-html.uc-gympengen .swish_product_row_2 button.cc-button-custom-product,
-html.uc-gympengen .swish_product_row_3 button.cc-button-custom-product {
+html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] > .swish_product_box {
+  display: flex;
+  width: 100%;
+}
+/* Knappen fyller sin del; alla lika höga även om texten bryts. */
+html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] button.cc-button-custom-product {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  font-size: 20px;   /* "100 KR/MÅNAD" ryms på en rad i halva bredden */
+  font-size: 20px;
   line-height: 22px;
+  padding: 14px 4px 12px;
 }
-/* Swish-knappen för valfritt belopp: lika bred som sin text och centrerad. */
-html.uc-gympengen .swish_product_row_1 button.cc-button-custom-product {
-  display: block;
-  width: -moz-fit-content;
-  width: fit-content;
-  max-width: 100%;
-  margin: 12px auto 6px;
+@media (max-width: 400px) {
+  html.uc-gympengen .cc-button-custom-product[class*="swish_product_row_"] button.cc-button-custom-product {
+    font-size: 17px;
+    line-height: 19px;
+  }
 }
