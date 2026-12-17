@@ -1214,3 +1214,72 @@ html.uc-fund-page #wrap-default {
 .uc-wall--small .uc-note--nomsg .uc-note__from {
     font-size: calc(var(--uc-note-fs) * .6);
 }
+
+/* ==========================================================================
+   Flyttade lappar och tidigare insamlingar (EXTRA_GIFTS notesUrl i
+   scriptet, t.ex. Albins sida flyttad från BetterNow)
+   ========================================================================== */
+/* Flyttade lappar efter de första FLYTT_SHOW: dolda tills knappen öppnar */
+.leaderboard-records > .uc-note--later {
+    display: none !important;
+}
+/* "Visa fler hälsningar (N)" under väggen, som Läs mer */
+.uc-wall__more {
+    display: block;
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--uc-concept-ink);
+    cursor: pointer;
+}
+/* Tidigare insamlingar: kort lista under väggen, insamling och belopp */
+.uc-fund__earlier {
+    margin: var(--sp-7) 0 0;
+    color: var(--uc-concept-ink);
+}
+.uc-fund__earlier .uc-fund__earlier-title {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: var(--fs-h3);           /* 24px */
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--uc-concept-ink);
+}
+.uc-fund__earlier-text {
+    margin: var(--sp-2) 0 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.4;
+    opacity: 0.8;
+}
+.uc-fund__earlier-list {
+    list-style: none;
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.4;
+}
+.uc-fund__earlier-list > li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: 8px 0;
+    border-top: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+.uc-fund__earlier-list > li:last-child {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.uc-fund__earlier-kr {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 799px) {
+    .uc-fund__head > .uc-fund__earlier { order: 6; }   /* efter väggen */
+}
