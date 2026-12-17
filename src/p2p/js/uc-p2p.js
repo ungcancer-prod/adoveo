@@ -195,6 +195,9 @@
                  första FLYTT_SHOW visas; resten bakom "Visa fler hälsningar".
                  earlier blir en lista under väggen. Filen laddas bara på
                  den insamlingens sida.
+       preview = (valfritt) true: raden gäller bara när adressen har
+                 ?ucpreview=1, så att den kan granskas live med rätt typsnitt
+                 och färger innan besökarna ser den. Ta bort när den är godkänd.
      Adoveo vet inget om gåvan: Collected i admin visar bara Swish-gåvorna.
      Ekonomi bokför gåvan separat. Ta bort raden om gåvan ska bort.
      Exempel:
@@ -208,10 +211,14 @@
        pengarna redan ligger i HISTORY (Till minne/Födelsedag). Lappar och
        tidigare insamlingar: src/assets/flytt-ce1518974.json */
     'ce1518974': { kr: 430351, from: 'BetterNow', concept: '298', total: false, text: '',
-                   notesUrl: 'flytt-ce1518974.json' }
+                   notesUrl: 'flytt-ce1518974.json', preview: true }
   };
   var FLYTT_SHOW = 18;               /* flyttade lappar som syns innan "Visa fler hälsningar" */
-  function giftOf(code) { return (code && EXTRA_GIFTS[code]) || null; }
+  var PREVIEW = /[?&]ucpreview=1\b/.test(location.search);
+  function giftOf(code) {
+    var g = (code && EXTRA_GIFTS[code]) || null;
+    return g && g.preview && !PREVIEW ? null : g;
+  }
   function giftKr(code) { var g = giftOf(code); return g ? (+g.kr || 0) : 0; }
   /* Summan av gåvorna som ska räknas in på konceptkortet på Summary */
   function giftsForConcept(id) {
