@@ -83,7 +83,9 @@
     formSum: 'insamlat till unga vuxna som möter cancer',
     more: 'Läs mer',               /* beskrivningen kortas, se --uc-fund-lines i CSS */
     less: 'Visa mindre',
-    gift: 'varav {kr} i företagsgåva från {from}'   /* raden under summan, se EXTRA_GIFTS */
+    gift: 'varav {kr} i företagsgåva från {from}',  /* raden under summan, se EXTRA_GIFTS */
+    moreNotes: 'Visa fler hälsningar',              /* flyttade lappar, se EXTRA_GIFTS notesUrl */
+    lessNotes: 'Visa färre hälsningar'
   };
   /* Hur insamlat visas per koncept (kampanjens id, se MENU_MAIN):
      meter = summa, procent och tjock mätare; small = liten summa och
@@ -185,6 +187,14 @@
                  radbrytning skrivs \n. text: '' = ingen rad alls, bara summan
        note    = (valfritt) en lapp på hälsningsväggen, som givarnas lappar:
                  { msg: 'hälsningen', from: 'avsändaren' }. Läggs först på väggen.
+       notesUrl = (valfritt) en JSON-fil i src/assets med flyttade lappar och
+                 tidigare insamlingar, t.ex. från BetterNow:
+                 { notes: [{ msg, from }, ...],
+                   earlier: { title, text, rows: [['insamling', kr], ...] } }
+                 Lapparna läggs sist på väggen, efter givarnas nya, och de
+                 första FLYTT_SHOW visas; resten bakom "Visa fler hälsningar".
+                 earlier blir en lista under väggen. Filen laddas bara på
+                 den insamlingens sida.
      Adoveo vet inget om gåvan: Collected i admin visar bara Swish-gåvorna.
      Ekonomi bokför gåvan separat. Ta bort raden om gåvan ska bort.
      Exempel:
@@ -192,8 +202,15 @@
   var EXTRA_GIFTS = {
     /* Pepp: Alumni vill mer, företagsgåva från Alumni (2026-12-01) */
     'dbc218710': { kr: 20000, from: 'Alumni', concept: '299', total: true, text: '',
-                   note: { msg: 'Med hopp om en fin jul!', from: 'Alumni' } }
+                   note: { msg: 'Med hopp om en fin jul!', from: 'Alumni' } },
+    /* Till minne: Albin, flyttad från BetterNow (2026-12-17). 430 351 kr =
+       hela Albin-projektet på BetterNow. total: false, eftersom BetterNow-
+       pengarna redan ligger i HISTORY (Till minne/Födelsedag). Lappar och
+       tidigare insamlingar: src/assets/flytt-ce1518974.json */
+    'ce1518974': { kr: 430351, from: 'BetterNow', concept: '298', total: false, text: '',
+                   notesUrl: 'flytt-ce1518974.json' }
   };
+  var FLYTT_SHOW = 18;               /* flyttade lappar som syns innan "Visa fler hälsningar" */
   function giftOf(code) { return (code && EXTRA_GIFTS[code]) || null; }
   function giftKr(code) { var g = giftOf(code); return g ? (+g.kr || 0) : 0; }
   /* Summan av gåvorna som ska räknas in på konceptkortet på Summary */
@@ -1585,7 +1602,7 @@
   }
   function layoutWall(box) {
     var notes = Array.prototype.filter.call(box.children, function (n) {
-      return n.classList.contains('uc-note') && !n.classList.contains('uc-note--empty');
+      return n.classList.contains('uc-note') && !n.classList.contains('uc-note--empty') && !n.classList.contains('uc-note--later');
     });
     var cw = box.clientWidth;
     if (!notes.length || !cw) { box.style.height = ''; return; }
@@ -1627,33 +1644,104 @@
     item.appendChild(paper);
     box.insertBefore(item, box.firstChild);
   }
+  /* Flyttade lappar (EXTRA_GIFTS notesUrl). Läggs sist, efter givarnas
+     lappar, i filens ordning. Bara de första FLYTT_SHOW syns tills
+     knappen öppnar resten. leaderboard.js tömmer listan ibland, då
+     läggs de tillbaka vid nästa render. */
+  function oldNote(n, i) {
+    var item = el('div', 'uc-note uc-note--old');
+    item.setAttribute('data-old', i);
+    var paper = el('figure', 'uc-note__paper');
+    if (n.msg) paper.appendChild(el('blockquote', 'uc-note__msg', n.msg));
+    else item.classList.add('uc-note--nomsg');
+    if (n.from) paper.appendChild(el('figcaption', 'uc-note__from', n.from));
+    item.appendChild(paper);
+    return item;
+  }
+  function oldNotes(box, list, open) {
+    if (!list || !list.length) return;
+    if (!box.querySelector(':scope > .uc-note--old')) {
+      list.forEach(function (n, i) { if (n && (n.msg || n.from)) box.appendChild(oldNote(n, i)); });
+    } else {
+      /* givarnas nya lappar ska ligga före de flyttade */
+      var first = box.querySelector(':scope > .uc-note--old');
+      Array.prototype.slice.call(box.children).forEach(function (c) {
+        if (!c.classList.contains('uc-note--old') && first.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) box.insertBefore(c, first);
+      });
+    }
+    box.querySelectorAll(':scope > .uc-note--old').forEach(function (c, i) {
+      c.classList.toggle('uc-note--later', !open && i >= FLYTT_SHOW);
+    });
+  }
+  function oldMoreButton(box, count, isOpen, toggle) {
+    var host = box.parentNode;
+    var btn = host.querySelector(':scope > .uc-wall__more');
+    if (count <= FLYTT_SHOW) { if (btn) btn.remove(); return; }
+    if (!btn) {
+      btn = el('button', 'uc-wall__more');
+      btn.type = 'button';
+      btn.addEventListener('click', toggle);
+      host.appendChild(btn);
+    }
+    btn.textContent = isOpen ? FUND_TEXT.lessNotes : FUND_TEXT.moreNotes + ' (' + (count - FLYTT_SHOW) + ')';
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+  /* Tidigare insamlingar (EXTRA_GIFTS notesUrl, earlier): en lista under väggen */
+  function earlierList(head, e) {
+    if (!e || !e.rows || !e.rows.length || head.querySelector('.uc-fund__earlier')) return;
+    var sec = el('section', 'uc-fund__earlier');
+    if (e.title) sec.appendChild(el('h2', 'uc-fund__earlier-title', e.title));
+    if (e.text) sec.appendChild(el('p', 'uc-fund__earlier-text', e.text));
+    var ul = el('ul', 'uc-fund__earlier-list');
+    e.rows.forEach(function (r) {
+      var li = el('li');
+      li.appendChild(el('span', 'uc-fund__earlier-name', r[0]));
+      li.appendChild(el('span', 'uc-fund__earlier-kr', kr(+r[1] || 0)));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    head.appendChild(sec);
+  }
   function greetingWall() {
     var box = document.querySelector('.p2p-transaction-landing .leaderboard-records, .swish-landing .leaderboard-records');
     var gift = document.querySelector('.p2p-transaction-landing') ? giftOf(p2pCode(location.pathname)) : null;
     var note = gift && gift.note;
-    /* Ingen vägg än (inga hälsningar) men en lapp att visa: väggen byggs här */
     var head = document.querySelector('.uc-fund__head');
-    if (!box && note && head) {
-      var lb = el('div', 'leaderboard');
-      var lc = el('div', 'leaderboard-container');
-      box = el('div', 'leaderboard-records');
-      lc.appendChild(box); lb.appendChild(lc); head.appendChild(lb);
-    }
-    if (!box) return;
-    var t = null;
-    var render = function () {
-      giftNote(box, note);
-      Array.prototype.forEach.call(box.children, toNote);
-      layoutWall(box);
+    var build = function (old) {
+      var list = old && old.notes;
+      /* Ingen vägg än (inga hälsningar) men lappar att visa: väggen byggs här */
+      if (!box && (note || (list && list.length)) && head) {
+        var lb = el('div', 'leaderboard');
+        var lc = el('div', 'leaderboard-container');
+        box = el('div', 'leaderboard-records');
+        lc.appendChild(box); lb.appendChild(lc); head.appendChild(lb);
+      }
+      if (head && old) earlierList(head, old.earlier);
+      if (!box) return;
+      var t = null, open = false;
+      var count = list ? list.filter(function (n) { return n && (n.msg || n.from); }).length : 0;
+      var render = function () {
+        giftNote(box, note);
+        Array.prototype.forEach.call(box.children, toNote);
+        oldNotes(box, list, open);
+        if (count) oldMoreButton(box, count, open, function () { open = !open; render(); });
+        layoutWall(box);
+      };
+      var later = function (d) { clearTimeout(t); t = setTimeout(render, d); };
+      /* Bara childList: lapparnas position är stil-ändringar och triggar
+         inte observern, alltså ingen loop */
+      new MutationObserver(function () { later(30); }).observe(box, { childList: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { later(80); }).observe(box);
+      else window.addEventListener('resize', function () { later(120); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { later(0); });
+      render();
     };
-    var later = function (d) { clearTimeout(t); t = setTimeout(render, d); };
-    /* Bara childList: lapparnas position är stil-ändringar och triggar
-       inte observern, alltså ingen loop */
-    new MutationObserver(function () { later(30); }).observe(box, { childList: true });
-    if (window.ResizeObserver) new ResizeObserver(function () { later(80); }).observe(box);
-    else window.addEventListener('resize', function () { later(120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { later(0); });
-    render();
+    if (gift && gift.notesUrl && window.fetch) {
+      fetch(ASSETS + gift.notesUrl).then(function (r) { return r.ok ? r.json() : null; })
+        .then(build, function () { build(null); });
+    } else {
+      build(null);
+    }
   }
 
   /* ---------- Footer ---------- */

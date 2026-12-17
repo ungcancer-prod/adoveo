@@ -1,0 +1,1207 @@
+{
+ "_om": "Flyttat från BetterNow (egen-insamling.ungcancer.se) till /p/ce1518974. Hälsningar ur Ung Cancers export 2026-12-17; lappar med hälsning först, sedan givare utan hälsning. Används av EXTRA_GIFTS i src/p2p/js/uc-p2p.js.",
+ "notes": [
+  {
+   "msg": "Om Ung cancer kan göra livet lite bättre för unga människor till Albins minne är det värt allt det stöd vi kan ge nu och framåt. Tack för fint initiativ! Kram från mig och Erik 🤗 ses snart!",
+   "from": "Sanna Feldt"
+  },
+  {
+   "msg": "Albin, för alltid i våra hjärtan 🧡",
+   "from": "Miriam Hayder"
+  },
+  {
+   "msg": "🧡 Älskade lillebror 🧡",
+   "from": "Elin Toll"
+  },
+  {
+   "msg": "Älskade lillebror 🧡",
+   "from": "Anton Håkanson"
+  },
+  {
+   "msg": "Albin-världens bästa kusin❤️",
+   "from": "Malte,Melker, Erland Toll"
+  },
+  {
+   "msg": "❤️",
+   "from": "Johan Sturén"
+  },
+  {
+   "msg": "❤️",
+   "from": "Sirine Hayder Wallinder"
+  },
+  {
+   "msg": "Älskade vän🧡",
+   "from": "Oskar Robertsson"
+  },
+  {
+   "msg": "Albin 🧡 du är saknad Ludde 🧡 Fanny 🧡 Selma 🧡 Hedda 🧡 Carro och Olle 🧡🧡",
+   "from": "Carolina Håkanson"
+  },
+  {
+   "msg": "Så fint initiativ Mia!",
+   "from": "Agneta Falkenberg"
+  },
+  {
+   "msg": "Fint initiativ Maria. Jag tänker på dig ofta ska du veta. ❤️🤗 Kram Jennifer",
+   "from": "Jennifer Key"
+  },
+  {
+   "msg": "Till Albins minne",
+   "from": "Fredrik Robertsson"
+  },
+  {
+   "msg": "Till Albin för att vi aldrig glömmer dig 💛 Till Mia för att du fortsätter kampen 🩷",
+   "from": "Caroline Bystedt"
+  },
+  {
+   "msg": "För Albin för dig och för alla som behöver hjälp att kunna leva trots en cancerdiagnos",
+   "from": "Caroline Brundell"
+  },
+  {
+   "msg": "Min bästa vän! Fint av dig Mia 🧡🧡",
+   "from": "Erik Bodin"
+  },
+  {
+   "msg": "❤️❤️❤️",
+   "from": "Anja Sundqvist"
+  },
+  {
+   "msg": "Till minna av Albin 🧡! Kramar till er från Ann-Marie",
+   "from": "Ann-Marie Nygren"
+  },
+  {
+   "msg": "🧡",
+   "from": "Nora Bleckberg"
+  },
+  {
+   "msg": "Älskade Albin",
+   "from": "Lovisa Blum"
+  },
+  {
+   "msg": "Till Albin. Vi saknar dig 🧡",
+   "from": "Emelie och Anton Nordkvist"
+  },
+  {
+   "msg": "❤️",
+   "from": "Jenny Borthen Dahlberg"
+  },
+  {
+   "msg": "För Albins skull! Ta vara på varje dag!",
+   "from": "Carina Pagoldh"
+  },
+  {
+   "msg": "🧡🧡🧡",
+   "from": "Otto Flytström"
+  },
+  {
+   "msg": "Tack för ditt intiativ. Enormt viktigt och kan det hjälpa så är det värt allt med tanke på Albin. Kramar",
+   "from": "Niclas Froberg"
+  },
+  {
+   "msg": "Albin❤️",
+   "from": "Susanne Vucetic"
+  },
+  {
+   "msg": "Älskade Albin🧡",
+   "from": "Margareta Håkanson"
+  },
+  {
+   "msg": "Vill stödja de unga som drabbas av cancer och på så många sätt behöver stöd under sin sjukdomstid.Till minne av vår Älskade Albin.",
+   "from": ""
+  },
+  {
+   "msg": "❤️❤️",
+   "from": "Elliott Millde"
+  },
+  {
+   "msg": "🧡",
+   "from": "Ludvig Karlsson"
+  },
+  {
+   "msg": "Love 💔",
+   "from": "Anna-Maria Larsson"
+  },
+  {
+   "msg": "Albin❤️🕯️",
+   "from": "Tommy Ivarsson"
+  },
+  {
+   "msg": "Kram Karin & Peter",
+   "from": ""
+  },
+  {
+   "msg": "För hedra albin",
+   "from": "olof kahn"
+  },
+  {
+   "msg": "Ett bidrag till ung cancer som är en otroligt viktigt organisation som får barnen extra styrka i vardagen. Albin ♥️🦾",
+   "from": "Rickard Löpare"
+  },
+  {
+   "msg": "❤️ kram från oss",
+   "from": "Caitlin Rademaekers"
+  },
+  {
+   "msg": "All styrka till er!",
+   "from": "Kathinka Evers"
+  },
+  {
+   "msg": "För Albins ljus och kärlek! ♥️",
+   "from": "Anita Malmros"
+  },
+  {
+   "msg": "Ingen förälder ska behöva begrava sitt barn",
+   "from": "Johan H"
+  },
+  {
+   "msg": "🧡🧡🧡",
+   "from": "Max Noorzoy"
+  },
+  {
+   "msg": "Till Albin 🧡🧡",
+   "from": "Yvonne och Salah Hayder"
+  },
+  {
+   "msg": "❤️ Bästa Albin",
+   "from": "Tom Sundvik"
+  },
+  {
+   "msg": "Albin ❤️",
+   "from": "Johanna Ridderstad"
+  },
+  {
+   "msg": "Till minne av Albin i förhoppning att vår gåva kan bidra till framsteg inom forskningen av cancer hos unga .",
+   "from": "Christina och Göran Henrikson"
+  },
+  {
+   "msg": "Albin ❤️",
+   "from": "Tomas Toll"
+  },
+  {
+   "msg": "Albin, jag tänker ofta på dig när jag är på jobbet för du hade älskat att vara här",
+   "from": "Eya Bourguiba"
+  },
+  {
+   "msg": "Albin❤️",
+   "from": "Matilda Björnsdotter"
+  },
+  {
+   "msg": "För Albin🧡🧡🧡🧡",
+   "from": "Hanna Håkanson"
+  },
+  {
+   "msg": "En stor kram på din födelsedag Mia🥰",
+   "from": "Helena Östblom"
+  },
+  {
+   "msg": "❤️",
+   "from": "Fia Ingman"
+  },
+  {
+   "msg": "För alla som kämpar",
+   "from": "Pom Ahnborg"
+  },
+  {
+   "msg": "❤️",
+   "from": "Christina Rådfeldt"
+  },
+  {
+   "msg": "Jag har själv leukemi men fick även den stora äran att delta och sjunga för Albin en sista gång🙏🏻❤️Vi ses på Andra sidan Albin. Annika Ljungberg",
+   "from": "Annika Ljungberg"
+  },
+  {
+   "msg": "Albin ❤️",
+   "from": "Feriel Isberg"
+  },
+  {
+   "msg": "🧡🧡",
+   "from": "Hanna Håkanson"
+  },
+  {
+   "msg": "Albin 🧡",
+   "from": "Melker Toll"
+  },
+  {
+   "msg": "Albins armband",
+   "from": "Rebecca Toll"
+  },
+  {
+   "msg": "Armband",
+   "from": "Kalle Håkanson"
+  },
+  {
+   "msg": "Armband",
+   "from": "Miriam Hayder"
+  },
+  {
+   "msg": "Armband Yvonne & patrick",
+   "from": "Yvonne Hayder"
+  },
+  {
+   "msg": "2 armband",
+   "from": "Feriel Isberg"
+  },
+  {
+   "msg": "Salah",
+   "from": "Salah Hayder"
+  },
+  {
+   "msg": "Albin 🧡",
+   "from": "Tomas Toll"
+  },
+  {
+   "msg": "Armband familjen Wallinder",
+   "from": "Sirine Hayder Wallinder"
+  },
+  {
+   "msg": "En hyllning till både Albin och Mia, som mitt i allt det ofattbart sorgliga, med värme och kärlek, valt att visa vägen och dela med sig av sin kärlek och visdom!",
+   "from": "Annika Selmewall, med barn och respektive"
+  },
+  {
+   "msg": "Albin ❤️",
+   "from": "Katarina Henrikson"
+  },
+  {
+   "msg": "Kära Albin och för ert fina initiativ. Hälsningar Morgan med familj ❤️",
+   "from": "Jasmin Albinsson"
+  },
+  {
+   "msg": "Den finaste vännen",
+   "from": "I Melander"
+  },
+  {
+   "msg": "Till minne av Albin och med önskan om en god jul för de som får ta del av denna fina insamling! Fuck cancer ❤️",
+   "from": "Annika Tellram"
+  },
+  {
+   "msg": "Stor kram ❤️",
+   "from": "Maria Ekström"
+  },
+  {
+   "msg": "Mina varma tankar till Er",
+   "from": "Carolina Wallenius"
+  },
+  {
+   "msg": "Så fint initiativ till minne av Albin! Varmaste hälsningar <3",
+   "from": "Suzanne Wallin"
+  },
+  {
+   "msg": "❤️",
+   "from": "Fredrik Von Malmborg"
+  },
+  {
+   "msg": "🧡🧡🧡",
+   "from": "Helena Bystedt"
+  },
+  {
+   "msg": "❤️",
+   "from": "Fredrik Preisler"
+  },
+  {
+   "msg": "Bästa Albin ❤️",
+   "from": "Ola Brogårdh"
+  },
+  {
+   "msg": "Vill stödja ditt viktiga arbete , Mia. 🩷",
+   "from": "Carina Dangoor"
+  },
+  {
+   "msg": "Tycker att det är så otroligt viktigt att ta vara på livet vi som får vara kvar i det. Samtidigt ge till de som kämpar för att få stanna kvar. Grattis Albin 25 vart du än är.",
+   "from": "Caroline Brundell"
+  },
+  {
+   "msg": "För kämpa Barncancer",
+   "from": "Ann Håkansson Lunell"
+  },
+  {
+   "msg": "Går inte en dag utan att jag tänker på Albin. Kände honom inte jätteväl även om jag var nära med många av hans kusiner. Alltid så rar, närvarande och klok med förmågan att se alla. Alltid ett leende och ett hej även till mig, trots att jag var äldre.",
+   "from": "Domino Stålvant"
+  },
+  {
+   "msg": "Klara du är bäst, genom ditt initiativ blir världen lite bättre! Kram Jenny",
+   "from": "Jenny Borthen"
+  },
+  {
+   "msg": "Så fint o viktigt initiativ!🩷❤️🧡💛 All kärlek Catharina",
+   "from": "Catharina Runeskär"
+  },
+  {
+   "msg": "Armband",
+   "from": ""
+  },
+  {
+   "msg": "Lev livet nu🧡",
+   "from": "Anja Frey"
+  },
+  {
+   "msg": "🧡🧡🧡🧡",
+   "from": "Hanna Håkanson"
+  },
+  {
+   "msg": "🧡🧡",
+   "from": "Ludde Hakanson"
+  },
+  {
+   "msg": "Alla måste vi hjälpas åt♥️",
+   "from": "Helene Honsson"
+  },
+  {
+   "msg": "För Albins fina ord\"Tag vara på varje dag\"",
+   "from": "Margareta Håkanson"
+  },
+  {
+   "msg": "Albin du var en kämpe!Du hade velat hjälpa andra unga drabbade.",
+   "from": "Egon Håkanson"
+  },
+  {
+   "msg": "Ni är bäst <3",
+   "from": "Fredrik Sandwall"
+  },
+  {
+   "msg": "Förstår Mariannes engagemang.",
+   "from": "Carin Bluhme"
+  },
+  {
+   "msg": "Kram på din födelsedag Marianne",
+   "from": "Inger Eriksson"
+  },
+  {
+   "msg": "Hurra för Marianne 80 år",
+   "from": "CoS Tengbom Tengbom"
+  },
+  {
+   "msg": "Älakade Marianne",
+   "from": "Eva & Lars Ingelson"
+  },
+  {
+   "msg": "Våra varmaste gratulationer till 80 år fina Marianne! Kramar Veronica & Ola Hugo & Oliver",
+   "from": "Veronica Backman"
+  },
+  {
+   "msg": "WAY OUT WEST 🧡",
+   "from": ""
+  },
+  {
+   "msg": "Grattis söta varma Marianne!",
+   "from": "Lotty och Christer Nordling"
+  },
+  {
+   "msg": "Älskade Albin, ljus och kärlek från Johanna, Carina och Jenny Fsk Liten och Stor",
+   "from": "Förskolan Liten och Stor"
+  },
+  {
+   "msg": "Tack Egon för allt roligt vi haft tillsammans! Torbjörn",
+   "from": "Pia och Torbjörn Lindgren"
+  },
+  {
+   "msg": "Älskade Egon ❤️. Tack för att jag fått vara delaktig i ditt liv. Kommer att sakna dig. Puss o kram från Ann-Marie",
+   "from": "Ann-Marie Nygren"
+  },
+  {
+   "msg": "Egon tack för alla fantastika minnen som du skapade genom alla galna och otroliga ideer vi Alvik hade turen att få vara en del av - vi ses",
+   "from": "Lennart Preutz"
+  },
+  {
+   "msg": "Med tack för gott grannskap i många år. Familjen Appelberg/Aja",
+   "from": "Ann-Mari Appelberg"
+  },
+  {
+   "msg": "Tack världens bästa Egon för alla helt otroliga minnen vi har haft med dig puss o kram",
+   "from": "Marianne Grönlund"
+  },
+  {
+   "msg": "Tack för många fina och roliga minnen. Få har betytt så mycket för så många som Egon har gjort!",
+   "from": "Henrik & Anna-Lena Wallén"
+  },
+  {
+   "msg": "Tack Egon för allt du gjort för svensk basket, Alvik och för alla oss som haft förmånen att lära känna dig.",
+   "from": "Petter Odhnoff"
+  },
+  {
+   "msg": "Tack Egon för allt du gjorde för mig och min familj! Du och din familj gav oss glädje. Vi saknar dig.",
+   "from": "ROLLE RAHM"
+  },
+  {
+   "msg": "Vi tänker på dig med värme och kärlek, Egon. Från hela familjen Toll!",
+   "from": "Anna och Magnus Toll"
+  },
+  {
+   "msg": "En sista hälsning! Moster Mary, kusinerna Maud, Lars, Solveig och Inger",
+   "from": "Inger Wikström Tiselius"
+  },
+  {
+   "msg": "Minne av Egon från Maud och Lasse",
+   "from": "Lars Granberg"
+  },
+  {
+   "msg": "till minne av Egon - ants o louise valdre",
+   "from": "louise och ants valdre"
+  },
+  {
+   "msg": "Till minne av Egon. Från Lisa Mattias och Simon",
+   "from": ""
+  },
+  {
+   "msg": "Vila i frid i all evighet. Varma hälsningar PeO och Eva",
+   "from": "Eva Fransson"
+  },
+  {
+   "msg": "Egon Vila i frid Anders och Margaret Christina med familjer",
+   "from": "Christina Finnson"
+  },
+  {
+   "msg": "Till minne av Egon",
+   "from": "Lars Tenggren"
+  },
+  {
+   "msg": "En sista hälsning från Solweig.",
+   "from": "Solweig Grundström"
+  },
+  {
+   "msg": "Tack Egon för alla fantastiska år med Alvik.",
+   "from": "Åke & Anette Skyttevall"
+  },
+  {
+   "msg": "Till minne av en stor förebild - Egon Håkanson. Och naturligtvis för att ungdomar som Albin ska få en chans att kunna bli botade.",
+   "from": "Hans von Uthmann"
+  },
+  {
+   "msg": "Egon,❤️ tänker att du blev varmt mottagen där på andra sidan. Pappa, Grönis och du – tillsammans igen. Om man kan spela golf i himlen hörs nog era skratt där över fairway. ❤️ Vi kommer att sakna dig. / Jessi, Peter, Isak och Alex",
+   "from": "Jessi Nygren Walhed"
+  },
+  {
+   "msg": "Från Ninni och Niklas med familj.",
+   "from": "Niklas Hegenbart"
+  },
+  {
+   "msg": "Älskade storebror morbror Tack för alla fina och roliga minnen. ❤️",
+   "from": "Harriette Wille Emmie Sporrong"
+  },
+  {
+   "msg": "Egon, du kommer alltid finnas i våra hjärtan. Familjen Lundquist",
+   "from": "Lars Lundquist"
+  },
+  {
+   "msg": "Vi kommer sakna Egon på Kiselgränd! Stor kram till Maggan och hela familjen",
+   "from": "Familjen Wallenberg"
+  },
+  {
+   "msg": "Egon. Vila i frid. Karin och Tord",
+   "from": "Tord o Karin Bergendal"
+  },
+  {
+   "msg": "Tack för alla fina ock roliga minnen vi fick tillsammans tack vare Gentleman. Tina och Kurt",
+   "from": "Kurt Löfgren"
+  },
+  {
+   "msg": "Till minne av Egon och Albin",
+   "from": "Tomas Toll"
+  },
+  {
+   "msg": "Våra tankar är hos er Ingmar & Brita",
+   "from": "Ingmar Bergman"
+  },
+  {
+   "msg": "Saknar dig käre gamle vän. Nunne",
+   "from": "Carl -Gunnar Nunne Sandin"
+  },
+  {
+   "msg": "Till Egons kära minne. /Claes med familj",
+   "from": "Claes Ekebergh"
+  },
+  {
+   "msg": "Från Viktor med familj 🧡",
+   "from": "Viktor Håkansson"
+  },
+  {
+   "msg": "Finaste Egon<3 Du finns inte där du en gång var, men tillsammans med pappa, kommer du alltid vara där vi alla är. Freys",
+   "from": "Anja Frey"
+  },
+  {
+   "msg": "For Albins memory and for other children and youngsters suffering from cancer.",
+   "from": "Clas Dahlen"
+  },
+  {
+   "msg": "Till minne av Egon Håkansson",
+   "from": "ULF BOLIN"
+  },
+  {
+   "msg": "Till minne av era älskade familjemedlemmar Albin ich Egon.",
+   "from": "Mia Rajalin"
+  },
+  {
+   "msg": "Till minne av Egon som påverkade flera generationer",
+   "from": "Martin Krüger"
+  },
+  {
+   "msg": "Istället för betalning för en grej vi skulle köpa bad Marwin oss skänka pengarna till valfritt gott ändamål. Vi väljer såklart Albin. 🧡 Och er. 🧡",
+   "from": "Marwin (gm Alex & Jessi 🧡) Brandt"
+  },
+  {
+   "msg": "I samband med Anna-Maria Larsson Johanssons bortgång (Luddes mormor) vill vi enligt hennes önskan skänka en gåva till Luddes insamling till Ung Cancer. // Mvh Marianne & Calle Olofsson",
+   "from": "Till minne av Annna-Maria från Marianne & Calle"
+  },
+  {
+   "msg": "Till ljust minne av Anna-Maria!",
+   "from": "Carina, Ingrid & Staffan"
+  },
+  {
+   "msg": "Tillsammans med Rosa Farias. Till minne av Anna-Maria som önskade bidrag till denna insamling",
+   "from": "Lilian Arvedson"
+  },
+  {
+   "msg": "Till minne av Anna-Maria Larsson Johanson.Luddes fina mormor.",
+   "from": "margareta håkanson"
+  },
+  {
+   "msg": "Till minne av mamma och Luddes mormor för en viktig sak ❤️",
+   "from": "Carro"
+  },
+  {
+   "msg": "Till minne av Luddes mormor (Emmy & Oscars bonusfarmor) Anna-Maria ♥️",
+   "from": "Patrik, Maria, Emmy & Oscar"
+  },
+  {
+   "msg": "Till minne av Anna Maria Larsson",
+   "from": "Joachim & Lina Keller"
+  },
+  {
+   "msg": "Finaste Albin",
+   "from": "Marie B Kerj"
+  },
+  {
+   "msg": "♥️",
+   "from": "Rickard Löpare"
+  },
+  {
+   "msg": "",
+   "from": "Maria Håkanson"
+  },
+  {
+   "msg": "",
+   "from": "Sofia Ståhle"
+  },
+  {
+   "msg": "",
+   "from": "Berang Emamian Dezfoli"
+  },
+  {
+   "msg": "",
+   "from": "Andrea Åhslund"
+  },
+  {
+   "msg": "",
+   "from": "Ellen Grönvik"
+  },
+  {
+   "msg": "",
+   "from": "Anna von Grothusen"
+  },
+  {
+   "msg": "",
+   "from": "Helene Gordin"
+  },
+  {
+   "msg": "",
+   "from": "Anette Fischerström"
+  },
+  {
+   "msg": "",
+   "from": "Fredrik Grelsson"
+  },
+  {
+   "msg": "",
+   "from": "Emilie van der Vliet"
+  },
+  {
+   "msg": "",
+   "from": "Erik Robertsson"
+  },
+  {
+   "msg": "",
+   "from": "Charlotte Helin"
+  },
+  {
+   "msg": "",
+   "from": "Bella Dogan"
+  },
+  {
+   "msg": "",
+   "from": "Ingela Henrikson"
+  },
+  {
+   "msg": "",
+   "from": "Calle Borgh"
+  },
+  {
+   "msg": "",
+   "from": "Sanna Andrée"
+  },
+  {
+   "msg": "",
+   "from": "Joachim Keller"
+  },
+  {
+   "msg": "",
+   "from": "Ludde Håkanson"
+  },
+  {
+   "msg": "",
+   "from": "Stefan Jeppsson"
+  },
+  {
+   "msg": "",
+   "from": "Jan Koltai"
+  },
+  {
+   "msg": "",
+   "from": "Jimmie Tideman"
+  },
+  {
+   "msg": "",
+   "from": "Linda Tjärdal"
+  },
+  {
+   "msg": "",
+   "from": "Mari Eberstein"
+  },
+  {
+   "msg": "",
+   "from": "Helena Reinius"
+  },
+  {
+   "msg": "",
+   "from": "Maria Flock Åhlander"
+  },
+  {
+   "msg": "",
+   "from": "Clas Dahlén"
+  },
+  {
+   "msg": "",
+   "from": "Erik Bergtoft"
+  },
+  {
+   "msg": "",
+   "from": "Lena Liljestrand"
+  },
+  {
+   "msg": "",
+   "from": "Ladan Alipour"
+  },
+  {
+   "msg": "",
+   "from": "Gunilla Ericsson Bye"
+  },
+  {
+   "msg": "",
+   "from": "Håkan Rossberg"
+  },
+  {
+   "msg": "",
+   "from": "Caroline Jobeus"
+  },
+  {
+   "msg": "",
+   "from": "Hampus Rossberg"
+  },
+  {
+   "msg": "",
+   "from": "Martin Bystedt"
+  },
+  {
+   "msg": "",
+   "from": "Amelie Söderberg"
+  },
+  {
+   "msg": "",
+   "from": "Anna Rindefjell"
+  },
+  {
+   "msg": "",
+   "from": "Jan Rådfeldt"
+  },
+  {
+   "msg": "",
+   "from": "Mikaela Hamrén"
+  },
+  {
+   "msg": "",
+   "from": "Magnus Öfverberg"
+  },
+  {
+   "msg": "",
+   "from": "Freja Hedén"
+  },
+  {
+   "msg": "",
+   "from": "Maja Nabseth"
+  },
+  {
+   "msg": "",
+   "from": "Simon Nilsson"
+  },
+  {
+   "msg": "",
+   "from": "Isabelle Backenstoss"
+  },
+  {
+   "msg": "",
+   "from": "Carina Jägenstedt Bismut"
+  },
+  {
+   "msg": "",
+   "from": "Björn Meyer"
+  },
+  {
+   "msg": "",
+   "from": "Ulrika Blum"
+  },
+  {
+   "msg": "",
+   "from": "AnnaKarin Wännström"
+  },
+  {
+   "msg": "",
+   "from": "Mikaela Brännman"
+  },
+  {
+   "msg": "",
+   "from": "Ellen Sandklef"
+  },
+  {
+   "msg": "",
+   "from": "Johannes Palm"
+  },
+  {
+   "msg": "",
+   "from": "Mikael Rydle"
+  },
+  {
+   "msg": "",
+   "from": "Lovisa Lundin"
+  },
+  {
+   "msg": "",
+   "from": "Frida Dahlquist"
+  },
+  {
+   "msg": "",
+   "from": "Daniel Rosvall med familj"
+  },
+  {
+   "msg": "",
+   "from": "Julia Rudels"
+  },
+  {
+   "msg": "",
+   "from": "Björn och Eva Henrikson"
+  },
+  {
+   "msg": "",
+   "from": "Marianne Montelius"
+  },
+  {
+   "msg": "",
+   "from": "Neil Bourguiba"
+  },
+  {
+   "msg": "",
+   "from": "Brita von Polgar"
+  },
+  {
+   "msg": "",
+   "from": "Emelie Sporrong"
+  },
+  {
+   "msg": "",
+   "from": "Filippa Hultman"
+  },
+  {
+   "msg": "",
+   "from": "Vivi Une Larsson"
+  },
+  {
+   "msg": "",
+   "from": "Harriette Sporrong"
+  },
+  {
+   "msg": "",
+   "from": "Ebba Keller"
+  },
+  {
+   "msg": "",
+   "from": "Kalle Håkanson"
+  },
+  {
+   "msg": "",
+   "from": "Tomas Toll"
+  },
+  {
+   "msg": "",
+   "from": "Fanny Håkanson"
+  },
+  {
+   "msg": "",
+   "from": "Eva och Björn Henrikson"
+  },
+  {
+   "msg": "",
+   "from": "Johanna o Matilda Björnsdotter"
+  },
+  {
+   "msg": "",
+   "from": "Helene Gordin"
+  },
+  {
+   "msg": "",
+   "from": "Tom o Mia Sundvik"
+  },
+  {
+   "msg": "",
+   "from": "Anton H"
+  },
+  {
+   "msg": "",
+   "from": "Maritha Lindblad"
+  },
+  {
+   "msg": "",
+   "from": "Marianne Sundvik"
+  },
+  {
+   "msg": "",
+   "from": "Magnus Toll"
+  },
+  {
+   "msg": "",
+   "from": "Hanna Persson"
+  },
+  {
+   "msg": "",
+   "from": "Margareta Toll"
+  },
+  {
+   "msg": "",
+   "from": "Anette Dahlström"
+  },
+  {
+   "msg": "",
+   "from": "Ursula Dahlén"
+  },
+  {
+   "msg": "",
+   "from": "Stefan Bladh"
+  },
+  {
+   "msg": "",
+   "from": "Paulina Berndt"
+  },
+  {
+   "msg": "",
+   "from": "Ulrika Linden"
+  },
+  {
+   "msg": "",
+   "from": "Fredrik Lundström"
+  },
+  {
+   "msg": "",
+   "from": "David & Björn -"
+  },
+  {
+   "msg": "",
+   "from": "Henrik Andreasson"
+  },
+  {
+   "msg": "",
+   "from": "Peter Walhed"
+  },
+  {
+   "msg": "",
+   "from": "Hege Madshus"
+  },
+  {
+   "msg": "",
+   "from": "Rebecca Toll"
+  },
+  {
+   "msg": "",
+   "from": "Gunilla Ericsson Bye"
+  },
+  {
+   "msg": "",
+   "from": "Viktor Håkansson"
+  },
+  {
+   "msg": "",
+   "from": "Petter Håkanson"
+  },
+  {
+   "msg": "",
+   "from": "Henrik Söderbäck"
+  },
+  {
+   "msg": "",
+   "from": "Joachim Keller"
+  },
+  {
+   "msg": "",
+   "from": "James Li"
+  },
+  {
+   "msg": "",
+   "from": "Rebecca Toll"
+  },
+  {
+   "msg": "",
+   "from": "Lina Keller"
+  },
+  {
+   "msg": "",
+   "from": "Julia da Fonseca"
+  },
+  {
+   "msg": "",
+   "from": "Erik Bergtoft"
+  },
+  {
+   "msg": "",
+   "from": "Lita Åhlund"
+  },
+  {
+   "msg": "",
+   "from": "Edvin Sveder"
+  },
+  {
+   "msg": "",
+   "from": "Alva Bratt"
+  },
+  {
+   "msg": "",
+   "from": "Ellie Harding"
+  },
+  {
+   "msg": "",
+   "from": "Felizia Gustavsson"
+  },
+  {
+   "msg": "",
+   "from": "Ludvig Öberg"
+  },
+  {
+   "msg": "",
+   "from": "Wilhelmina Stenbeck"
+  },
+  {
+   "msg": "",
+   "from": "Elias Olcina"
+  },
+  {
+   "msg": "",
+   "from": "Sara Ricklander"
+  },
+  {
+   "msg": "",
+   "from": "Ulrika Niemetz"
+  },
+  {
+   "msg": "",
+   "from": "Nicole Ebrahimi"
+  },
+  {
+   "msg": "",
+   "from": "Joachim Keller"
+  },
+  {
+   "msg": "",
+   "from": "Gustaf Eriksson"
+  },
+  {
+   "msg": "",
+   "from": "Alva Jensen"
+  },
+  {
+   "msg": "",
+   "from": "Sam Linton"
+  },
+  {
+   "msg": "",
+   "from": "Helene Gordin"
+  },
+  {
+   "msg": "",
+   "from": "Kalle Josefsson"
+  },
+  {
+   "msg": "",
+   "from": "Calle Warvsten"
+  },
+  {
+   "msg": "",
+   "from": "Stella Watkins"
+  },
+  {
+   "msg": "",
+   "from": "Rut Bruse"
+  },
+  {
+   "msg": "",
+   "from": "Freddy Gordin"
+  },
+  {
+   "msg": "",
+   "from": "Anna Looft"
+  },
+  {
+   "msg": "",
+   "from": "Kerstin Ryer"
+  },
+  {
+   "msg": "",
+   "from": "Anna Looft Bernadotte"
+  },
+  {
+   "msg": "",
+   "from": "Margareta Winbergh Toll"
+  },
+  {
+   "msg": "",
+   "from": "Jakob Ryer"
+  },
+  {
+   "msg": "",
+   "from": "Danielle Gordin"
+  },
+  {
+   "msg": "",
+   "from": "Björn Henrikson"
+  },
+  {
+   "msg": "",
+   "from": "Gustav Ossmark"
+  },
+  {
+   "msg": "",
+   "from": "Märta & Peter Lönnquist"
+  },
+  {
+   "msg": "",
+   "from": "C & G Henrikson"
+  },
+  {
+   "msg": "",
+   "from": "Christina o Jonas Wahlström"
+  },
+  {
+   "msg": "",
+   "from": "Yvonne och Salah Hayder"
+  },
+  {
+   "msg": "",
+   "from": "Mia Sundvik"
+  },
+  {
+   "msg": "",
+   "from": "Louise Talmet"
+  },
+  {
+   "msg": "",
+   "from": "Emma Lisnell"
+  },
+  {
+   "msg": "",
+   "from": "Siri Bruse"
+  },
+  {
+   "msg": "",
+   "from": "Lisa Helles"
+  },
+  {
+   "msg": "",
+   "from": "Albin Bonde Sundberg"
+  },
+  {
+   "msg": "",
+   "from": "Therese Leijon"
+  },
+  {
+   "msg": "",
+   "from": "Göran Folke"
+  },
+  {
+   "msg": "",
+   "from": "Connie Axel Leffler"
+  },
+  {
+   "msg": "",
+   "from": "Marie Leif Björklund Edlund"
+  },
+  {
+   "msg": "",
+   "from": "Lars Gårdö"
+  },
+  {
+   "msg": "",
+   "from": "Martin Bystedt"
+  },
+  {
+   "msg": "",
+   "from": "Miriam Hayder"
+  },
+  {
+   "msg": "",
+   "from": "Moa Werderitsch"
+  },
+  {
+   "msg": "",
+   "from": "Miriam"
+  },
+  {
+   "msg": "",
+   "from": "Lotta Dracke"
+  }
+ ],
+ "earlier": {
+  "title": "Tidigare insamlingar för Albin",
+  "text": "Insamlat på Ung Cancers förra insamlingssida. Beloppen är inräknade i summan ovan.",
+  "rows": [
+   [
+    "Luddes armband för Albin",
+    172045
+   ],
+   [
+    "Mias födelsedagsinsamling tillägnad Albin",
+    111750
+   ],
+   [
+    "Egons insamling för Ung Cancer",
+    34561
+   ],
+   [
+    "Biohäng á la Albin",
+    28000
+   ],
+   [
+    "Familjen Marianne Sundviks insamling (80 år)",
+    24000
+   ],
+   [
+    "Gåva i Albins namn",
+    19100
+   ],
+   [
+    "Klaras pärlor för Albin",
+    18765
+   ],
+   [
+    "Klara & Ebbas insamling för Albin",
+    16050
+   ],
+   [
+    "Viktors insamling tillägnad Albin",
+    3800
+   ]
+  ]
+ }
+}
