@@ -1696,16 +1696,25 @@
     btn.textContent = isOpen ? FUND_TEXT.lessNotes : FUND_TEXT.moreNotes + ' (' + (count - FLYTT_SHOW) + ')';
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   }
-  /* Profilbilden (EXTRA_GIFTS notesUrl, photo): överst i vänsterspalten */
+  /* Profilbilden (EXTRA_GIFTS notesUrl, photo): ligger över nederkanten
+     av den stora bilden, till vänster, som profilbilden på BetterNow.
+     Saknas den stora bilden hamnar den överst i vänsterspalten. */
   function fundPhoto(head, ph) {
-    if (!ph || !ph.src || head.querySelector('.uc-fund__photo')) return;
+    if (!ph || !ph.src || document.querySelector('.uc-fund__photo')) return;
     var fig = el('figure', 'uc-fund__photo');
     var img = el('img');
     img.src = ASSETS + ph.src;
     img.alt = ph.alt || '';
     img.decoding = 'async';
     fig.appendChild(img);
-    head.insertBefore(fig, head.firstChild);
+    var wrap = head.closest('.uc-fund');
+    var media = document.getElementById('page-title-swish-form');
+    if (wrap && media && !wrap.classList.contains('uc-fund--noimg')) {
+      media.appendChild(fig);
+      wrap.classList.add('uc-fund--photo');
+    } else {
+      head.insertBefore(fig, head.firstChild);
+    }
   }
   /* Tidigare insamlingar (EXTRA_GIFTS notesUrl, earlier): en lista under väggen */
   function earlierList(head, e) {
