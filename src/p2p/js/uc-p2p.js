@@ -189,8 +189,11 @@
                  { msg: 'hälsningen', from: 'avsändaren' }. Läggs först på väggen.
        notesUrl = (valfritt) en JSON-fil i src/assets med flyttade lappar och
                  tidigare insamlingar, t.ex. från BetterNow:
-                 { notes: [{ msg, from }, ...],
+                 { photo: { src, alt },
+                   notes: [{ msg, from }, ...],
                    earlier: { title, text, rows: [['insamling', kr], ...] } }
+                 photo = en bild (fil i src/assets) överst i vänsterspalten,
+                 som profilbilden på BetterNow.
                  Lapparna läggs sist på väggen, efter givarnas nya, och de
                  första FLYTT_SHOW visas; resten bakom "Visa fler hälsningar".
                  earlier blir en lista under väggen. Filen laddas bara på
@@ -1693,6 +1696,26 @@
     btn.textContent = isOpen ? FUND_TEXT.lessNotes : FUND_TEXT.moreNotes + ' (' + (count - FLYTT_SHOW) + ')';
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   }
+  /* Profilbilden (EXTRA_GIFTS notesUrl, photo): ligger över nederkanten
+     av den stora bilden, till vänster, som profilbilden på BetterNow.
+     Saknas den stora bilden hamnar den överst i vänsterspalten. */
+  function fundPhoto(head, ph) {
+    if (!ph || !ph.src || document.querySelector('.uc-fund__photo')) return;
+    var fig = el('figure', 'uc-fund__photo');
+    var img = el('img');
+    img.src = ASSETS + ph.src;
+    img.alt = ph.alt || '';
+    img.decoding = 'async';
+    fig.appendChild(img);
+    var wrap = head.closest('.uc-fund');
+    var media = document.getElementById('page-title-swish-form');
+    if (wrap && media && !wrap.classList.contains('uc-fund--noimg')) {
+      media.appendChild(fig);
+      wrap.classList.add('uc-fund--photo');
+    } else {
+      head.insertBefore(fig, head.firstChild);
+    }
+  }
   /* Tidigare insamlingar (EXTRA_GIFTS notesUrl, earlier): en lista under väggen */
   function earlierList(head, e) {
     if (!e || !e.rows || !e.rows.length || head.querySelector('.uc-fund__earlier')) return;
@@ -1723,7 +1746,7 @@
         box = el('div', 'leaderboard-records');
         lc.appendChild(box); lb.appendChild(lc); head.appendChild(lb);
       }
-      if (head && old) earlierList(head, old.earlier);
+      if (head && old) { fundPhoto(head, old.photo); earlierList(head, old.earlier); }
       if (!box) return;
       var t = null, open = false;
       var count = list ? list.filter(function (n) { return n && (n.msg || n.from); }).length : 0;
