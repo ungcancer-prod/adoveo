@@ -214,7 +214,7 @@
        pengarna redan ligger i HISTORY (Till minne/Födelsedag). Lappar och
        tidigare insamlingar: src/assets/flytt-ce1518974.json */
     'ce1518974': { kr: 430351, from: 'BetterNow', concept: '298', total: false, text: '',
-                   notesUrl: 'flytt-ce1518974.json', preview: true }
+                   notesUrl: 'flytt-ce1518974.json' }
   };
   var FLYTT_SHOW = 18;               /* flyttade lappar som syns innan "Visa fler hälsningar" */
   var PREVIEW = /[?&]ucpreview=1\b/.test(location.search);
