@@ -1,5 +1,9 @@
 {
  "_om": "Flyttat från BetterNow (egen-insamling.ungcancer.se) till /p/ce1518974. Hälsningar ur Ung Cancers export 2026-12-17; lappar med hälsning först, sedan givare utan hälsning. Används av EXTRA_GIFTS i src/p2p/js/uc-p2p.js.",
+ "photo": {
+  "src": "albin-ce1518974.jpg",
+  "alt": "Albin"
+ },
  "notes": [
   {
    "msg": "Om Ung cancer kan göra livet lite bättre för unga människor till Albins minne är det värt allt det stöd vi kan ge nu och framåt. Tack för fint initiativ! Kram från mig och Erik 🤗 ses snart!",

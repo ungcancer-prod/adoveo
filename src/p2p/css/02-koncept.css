@@ -1283,3 +1283,26 @@ html.uc-fund-page #wrap-default {
 @media (max-width: 799px) {
     .uc-fund__head > .uc-fund__earlier { order: 6; }   /* efter väggen */
 }
+/* Profilbilden (EXTRA_GIFTS notesUrl, photo): ett foto med vit kant och
+   lätt lutning, som lapparna på väggen, ovanför rubriken */
+.uc-fund__photo {
+    margin: 0 0 var(--sp-6);
+    width: min(320px, 70%);
+    padding: 10px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transform: rotate(-2deg);
+}
+.uc-fund__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+@media (max-width: 799px) {
+    .uc-fund__head > .uc-fund__photo {
+        order: 1;                      /* före rubriken (samma order, DOM-ordning) */
+        margin: var(--sp-6) auto 0;
+    }
+}
